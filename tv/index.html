@@ -2,208 +2,330 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal TV Home — a calm home screen for Android TV</title>
-<meta name="description" content="A calm, cinematic home screen for Android TV: scenic wallpapers, a big clock, your apps, and a full-screen music player with lyrics. Free to download.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal TV Home — a calm, beautiful home screen for Android TV</title>
+<meta name="description" content="A calm, beautiful home screen for Android TV: scenic wallpapers, a big clock, your apps up front, and a full-screen music player with lyrics. Free.">
 <meta property="og:title" content="Personal TV Home">
-<meta property="og:description" content="A calm, cinematic home screen for Android TV. Free to download.">
-<meta property="og:image" content="shots/home_stage.jpg">
-<meta name="theme-color" content="#0b0d12">
+<meta property="og:description" content="A calm, beautiful home screen for Android TV. Free.">
+<meta property="og:image" content="https://smithnathaniel.github.io/tv/shots/home_showcase.jpg">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
+/* Inter is the stand-in wherever Apple's own system font isn't available (TVs, Windows, Android). */
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter_regular.woff2) format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(fonts/inter_semibold.woff2) format("woff2"); }
 @font-face { font-family: "Inter Display"; font-weight: 600; font-display: swap; src: url(fonts/inter_display_semibold.woff2) format("woff2"); }
 
 :root {
-  --ground: #0b0d12;
-  --panel: rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #f4f1ea;
-  --muted: rgba(244, 241, 234, 0.68);
-  --gold: #f2c46d;
-  --gold-ink: #1d1505;
-  --radius: 22px;
-  /* Sized for a TV across the room, and still sensible on a phone. */
-  font-size: clamp(16px, 1.15vw + 8px, 24px);
+  --black: #000;
+  --surface: #0d0d0f;
+  --surface-2: #161618;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --text: #f5f5f7;
+  --secondary: #a1a1a6;
+  --tertiary: #6e6e73;
+  --blue: #2997ff;
+  --text-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --display-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", system-ui, sans-serif;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* A TV across the room gets larger type; a phone keeps 17px, Apple's body size. */
+  font-size: clamp(17px, 0.55vw + 10px, 22px);
 }
 * { box-sizing: border-box; }
-html { background: var(--ground); color: var(--text); }
-body {
-  margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
+html { background: var(--black); color: var(--text); scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; font-family: var(--text-font); line-height: 1.47; letter-spacing: -0.011em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-h1, h2 { font-family: "Inter Display", "Inter", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; margin: 0; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: var(--display-font); font-weight: 600; margin: 0; }
+p { margin: 0; }
 
-/* A remote moves focus from link to link: make where it is impossible to miss. */
-a:focus, a:focus-visible { outline: 4px solid var(--gold); outline-offset: 6px; border-radius: 14px; }
+/* The remote moves focus from control to control: Apple's blue ring, impossible to miss from the sofa. */
+:focus { outline: none; }
+:focus-visible, .tab:focus, .cta:focus, summary:focus, a:focus { outline: 3px solid var(--blue); outline-offset: 4px; }
 
-.wrap { width: min(1440px, 100% - 2 * clamp(20px, 5vw, 96px)); margin-inline: auto; }
+.wrap { width: min(1180px, 100% - 2 * clamp(22px, 5vw, 64px)); margin-inline: auto; }
+.wide { width: min(1440px, 100% - 2 * clamp(16px, 3vw, 48px)); margin-inline: auto; }
 
-/* Hero: the app's own home screen behind the words. */
-.hero { position: relative; overflow: hidden; isolation: isolate; }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background: url(shots/home_stage.jpg) center / cover no-repeat;
-  filter: blur(2px) saturate(1.1); transform: scale(1.03);
-}
-.hero::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(11, 13, 18, 0.94) 0%, rgba(11, 13, 18, 0.78) 45%, rgba(11, 13, 18, 0.35) 100%),
-    linear-gradient(180deg, transparent 60%, var(--ground) 100%);
-}
-.hero .wrap { padding-block: clamp(48px, 9vh, 120px) clamp(56px, 11vh, 140px); }
-.brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; color: var(--muted); margin-bottom: 2.2rem; }
-.brand img { width: 2.2rem; height: 2.2rem; border-radius: 0.6rem; }
-.hero h1 { font-size: clamp(2.6rem, 5.2vw, 5rem); max-width: 14ch; }
-.lede { font-size: 1.3rem; color: var(--muted); max-width: 34ch; margin: 1.2rem 0 2.4rem; }
+/* Navigation: translucent, like Apple's. */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hairline); }
+.nav .wrap { display: flex; align-items: center; gap: 2rem; height: 3rem; font-size: 0.75rem; }
+.nav .mark { display: flex; align-items: center; gap: 0.5rem; color: var(--text); font-weight: 600; font-size: 0.85rem; margin-right: auto; }
+.nav .mark img { width: 1.3rem; height: 1.3rem; border-radius: 0.32rem; }
+.nav a.link { color: rgba(245, 245, 247, 0.8); }
+.nav a.link:hover { color: var(--text); text-decoration: none; }
+.nav .get { background: var(--text); color: #000; border-radius: 980px; padding: 0.3rem 0.85rem; font-weight: 600; }
+.nav .get:hover { text-decoration: none; background: #fff; }
+@media (max-width: 640px) { .nav a.link { display: none; } }
 
-.download {
-  display: inline-flex; align-items: center; gap: 0.8rem;
-  background: var(--gold); color: var(--gold-ink); text-decoration: none;
-  font-weight: 600; font-size: 1.35rem; padding: 1rem 2rem; border-radius: 999px;
-  box-shadow: 0 10px 40px rgba(242, 196, 109, 0.28);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.download:hover, .download:focus { transform: scale(1.04); box-shadow: 0 14px 50px rgba(242, 196, 109, 0.42); }
-.download svg { width: 1.4rem; height: 1.4rem; }
-.meta { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+/* Hero. */
+.hero { text-align: center; padding-top: clamp(64px, 11vh, 140px); }
+.eyebrow { color: var(--secondary); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+.hero h1 { font-size: clamp(2.9rem, 6.6vw, 6rem); line-height: 1.04; letter-spacing: -0.035em; }
+.hero h1 .soft { background: linear-gradient(180deg, #fff 30%, #a1a1a6 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lede { color: var(--secondary); font-size: clamp(1.15rem, 1.6vw, 1.55rem); line-height: 1.38; max-width: 34ch; margin: 1.3rem auto 0; letter-spacing: -0.015em; }
+.actions { display: flex; flex-wrap: wrap; gap: 1.2rem 1.8rem; justify-content: center; align-items: center; margin-top: 2.2rem; }
+.cta { display: inline-flex; align-items: center; gap: 0.55rem; background: var(--text); color: #000; font-weight: 600; font-size: 1.05rem; padding: 0.85rem 1.6rem; border-radius: 980px; transition: transform 0.25s var(--ease), background 0.25s var(--ease); }
+.cta:hover, .cta:focus { text-decoration: none; background: #fff; transform: scale(1.035); }
+.cta svg { width: 1.1rem; height: 1.1rem; }
+.more { font-size: 1.05rem; }
+.more::after { content: " ›"; }
+.fine { color: var(--tertiary); font-size: 0.8rem; margin-top: 1.1rem; }
 
-/* The one thing to type on a TV, big enough to read from the sofa. */
-.type-this {
-  margin-top: 2.6rem; display: inline-block;
-  background: rgba(11, 13, 18, 0.6); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1rem 1.4rem; backdrop-filter: blur(8px);
-}
-.type-this span { display: block; color: var(--muted); font-size: 0.9rem; }
-.type-this code { font-family: inherit; font-weight: 600; font-size: 1.5rem; letter-spacing: 0.01em; color: var(--text); }
-.type-this { max-width: 100%; }
-.type-this code { overflow-wrap: anywhere; }
-@media (max-width: 480px) { .type-this code { font-size: 1.15rem; } }
+/* The screen itself: big, rounded, with a soft glow of its own colours underneath. */
+.screen { position: relative; margin-top: clamp(48px, 8vh, 96px); }
+.screen img { border-radius: clamp(12px, 1.6vw, 22px); border: 1px solid var(--hairline); box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9); position: relative; z-index: 1; }
+.screen::before { content: ""; position: absolute; inset: 12% 8% -4%; background: var(--glow, url(shots/home_showcase.jpg)) center / cover; filter: blur(70px) saturate(1.4); opacity: 0.45; z-index: 0; }
 
-section { padding-block: clamp(48px, 8vh, 110px); }
-section h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); margin-bottom: 0.6rem; }
-.sub { color: var(--muted); max-width: 52ch; margin: 0 0 2.2rem; font-size: 1.1rem; }
+/* The one thing to type on a TV. */
+.address { text-align: center; padding-block: clamp(72px, 12vh, 140px) 0; }
+.address p { color: var(--secondary); font-size: 1.05rem; }
+.address .url { display: inline-block; margin-top: 0.9rem; font-family: var(--display-font); font-weight: 600; font-size: clamp(1.5rem, 3.6vw, 3rem); letter-spacing: -0.02em; color: var(--text); padding: 0.9rem 1.6rem; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--hairline); overflow-wrap: anywhere; }
 
-/* Install steps. */
-.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); counter-reset: step; }
-.steps li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.6rem; counter-increment: step; }
-.steps li::before {
-  content: counter(step); display: grid; place-items: center;
-  width: 2.2rem; height: 2.2rem; border-radius: 50%; margin-bottom: 1rem;
-  background: rgba(242, 196, 109, 0.16); color: var(--gold); font-weight: 600;
-}
-.steps h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
-.steps p { margin: 0; color: var(--muted); }
-.steps code { font-family: inherit; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+section { padding-block: clamp(80px, 14vh, 170px) 0; }
+.head { text-align: center; max-width: 44rem; margin: 0 auto clamp(36px, 6vh, 64px); }
+.head h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.07; letter-spacing: -0.03em; }
+.head p { color: var(--secondary); font-size: clamp(1.1rem, 1.4vw, 1.35rem); line-height: 1.4; margin-top: 1rem; letter-spacing: -0.012em; }
 
-/* Screenshots. */
-.gallery { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
-.gallery figure { margin: 0; }
-.gallery img { border-radius: 16px; border: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
-.gallery figcaption { margin-top: 0.7rem; }
-.gallery figcaption strong { display: block; }
-.gallery figcaption span { color: var(--muted); font-size: 0.95rem; }
+/* Layouts: one big picture at a time, picked with tabs the remote can reach. */
+.tabs { display: flex; justify-content: center; gap: 0.4rem; padding: 0.3rem; background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 980px; width: max-content; max-width: 100%; margin: 0 auto 2rem; overflow-x: auto; }
+.tab { appearance: none; border: 0; background: transparent; color: var(--secondary); font: inherit; font-size: 0.95rem; font-weight: 600; padding: 0.55rem 1.2rem; border-radius: 980px; cursor: pointer; transition: background 0.25s var(--ease), color 0.25s var(--ease); white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--text); color: #000; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"]:hover { color: #000; }
+@media (max-width: 480px) { .tabs { gap: 0.15rem; } .tab { font-size: 0.82rem; padding: 0.5rem 0.75rem; } }
+.tabs { justify-content: safe center; }
+.panel[hidden] { display: none; }
+.panel figcaption { text-align: center; color: var(--secondary); margin-top: 1.4rem; font-size: 1.05rem; }
+.panel figcaption strong { color: var(--text); font-weight: 600; }
+.panel img { border-radius: clamp(12px, 1.6vw, 22px); border: 1px solid var(--hairline); }
 
-.features { display: grid; gap: 1rem 2.4rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 0; padding: 0; list-style: none; }
-.features li { border-top: 1px solid var(--line); padding-top: 1rem; }
-.features strong { display: block; margin-bottom: 0.2rem; }
-.features span { color: var(--muted); }
+/* Music: a bento of the player's looks. */
+.bento { display: grid; gap: 1.2rem; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .bento { grid-template-columns: 1fr; } }
+.tile { background: var(--surface); border: 1px solid var(--hairline); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+.tile .copy { padding: 1.6rem 1.8rem 1.4rem; }
+.tile h3 { font-size: 1.45rem; letter-spacing: -0.02em; }
+.tile p { color: var(--secondary); margin-top: 0.35rem; }
+.tile img { margin-top: auto; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
-.notes { color: var(--muted); font-size: 0.95rem; }
-.notes p { max-width: 70ch; }
-.notes code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; word-break: break-all; color: var(--text); }
+/* Features. */
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.feature { background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px; padding: 1.8rem; }
+.feature svg { width: 2rem; height: 2rem; color: var(--text); margin-bottom: 1.2rem; }
+.feature h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
+.feature p { color: var(--secondary); margin-top: 0.35rem; }
 
-footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.9rem; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+/* December. */
+.season .pair { display: grid; gap: 1.2rem; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .season .pair { grid-template-columns: 1fr; } }
+.season img { border-radius: 20px; border: 1px solid var(--hairline); }
+.season .note { text-align: center; color: var(--tertiary); font-size: 0.9rem; margin-top: 1.4rem; }
+.season h2 .warm { background: linear-gradient(90deg, #ffd88a, #ff9f6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Install. */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(4, 1fr); counter-reset: step; }
+@media (max-width: 980px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+.steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--hairline); border-radius: 24px; padding: 1.8rem; }
+.steps li::before { content: counter(step); display: block; font-family: var(--display-font); font-weight: 600; font-size: 2.6rem; line-height: 1; letter-spacing: -0.03em; color: var(--tertiary); margin-bottom: 1.4rem; }
+.steps h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
+.steps p { color: var(--secondary); margin-top: 0.35rem; }
+.steps b { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Questions. */
+.faq { max-width: 50rem; margin: 0 auto; border-top: 1px solid var(--hairline); }
+.faq details { border-bottom: 1px solid var(--hairline); }
+.faq summary { list-style: none; cursor: pointer; padding: 1.4rem 0.2rem; font-family: var(--display-font); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.015em; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--secondary); font-weight: 400; font-size: 1.5rem; line-height: 1; transition: transform 0.25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .answer { color: var(--secondary); padding: 0 0.2rem 1.5rem; max-width: 44rem; }
+.faq .answer p + p { margin-top: 0.7rem; }
+.faq code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.82em; color: var(--text); overflow-wrap: anywhere; }
+
+/* Closing call. */
+.closing { text-align: center; padding-bottom: clamp(80px, 14vh, 160px); }
+.closing h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); letter-spacing: -0.03em; }
+.closing p { color: var(--secondary); margin-top: 0.8rem; font-size: 1.15rem; }
+
+footer { border-top: 1px solid var(--hairline); color: var(--tertiary); font-size: 0.75rem; padding-block: 1.4rem 2.4rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; }
+footer a { color: var(--secondary); }
+
+/* Gentle rise into view (only with JavaScript; without it everything simply shows). */
+.js .rise { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.js .rise.in { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <div class="brand"><img src="icon.svg" alt="">Personal TV Home</div>
-    <h1>A calm home screen for your TV.</h1>
-    <p class="lede">Scenic wallpapers, a big clock, your favourite apps up front, and a full-screen music player with lyrics.</p>
-    <a class="download" href="app.apk" autofocus download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-      Download for Android TV
-    </a>
-    <p class="meta">Version 1.0.0 · 13.7 MB · Android TV 8.0 or later · Free</p>
-    <div class="type-this">
-      <span>On your TV, type this into the Downloader app:</span>
-      <code>smithnathaniel.github.io/tv/app.apk</code>
-    </div>
+    <a class="mark" href="#top"><img src="icon.svg" alt="">Personal TV Home</a>
+    <a class="link" href="#layouts">Home</a>
+    <a class="link" href="#music">Music</a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#install">Install</a>
+    <a class="get" href="app.apk" download>Download</a>
   </div>
-</header>
+</nav>
 
-<main>
-  <section id="install">
-    <div class="wrap">
-      <h2>Install it on your TV</h2>
-      <p class="sub">Android TV doesn't come with a browser, so the free Downloader app does the fetching. It takes about two minutes.</p>
-      <ol class="steps">
-        <li><h3>Get Downloader</h3><p>On your TV, open the Play Store, search for <code>Downloader</code> (the orange one by AFTVnews) and install it.</p></li>
-        <li><h3>Type the address</h3><p>Open Downloader and type <code>smithnathaniel.github.io/tv/app.apk</code>, then press Go.</p></li>
-        <li><h3>Allow and install</h3><p>If the TV asks, let Downloader install unknown apps, then choose Install.</p></li>
-        <li><h3>Make it your home</h3><p>Press Home on your remote and pick Personal TV Home, then Always. Some TVs need a few extra steps (see below).</p></li>
-      </ol>
+<main id="top">
+  <header class="hero wrap">
+    <p class="eyebrow">Personal TV Home</p>
+    <h1><span class="soft">Your TV.</span><br>Calm and beautiful.</h1>
+    <p class="lede">A home screen for Android TV with scenic wallpapers, a big clock, your apps up front and music that fills the room.</p>
+    <div class="actions">
+      <a class="cta" href="app.apk" download autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        Download for Android TV
+      </a>
+      <a class="more" href="#install">How to install</a>
+    </div>
+    <p class="fine">Free · Version 1.0.0 · 13.7 MB · Android TV 8.0 or later</p>
+  </header>
+
+  <div class="screen wide rise"><img src="shots/home_showcase.jpg" alt="Personal TV Home on a TV: a good-evening greeting, the date, weather, now playing and a row of apps over a night-time street photo" width="1600" height="900"></div>
+
+  <div class="address wrap rise">
+    <p>On your TV, open Downloader and type</p>
+    <span class="url">smithnathaniel.github.io/tv/app.apk</span>
+  </div>
+
+  <section id="layouts">
+    <div class="head wrap rise">
+      <h2>Four ways to arrive home.</h2>
+      <p>Choose a layout in Settings → Appearance. Each one keeps the clock, the weather and your apps exactly where you expect them.</p>
+    </div>
+    <div class="wide rise">
+      <div class="tabs" role="tablist" aria-label="Home layouts">
+        <button class="tab" role="tab" id="t-stage" aria-controls="p-stage" aria-selected="true">Stage</button>
+        <button class="tab" role="tab" id="t-showcase" aria-controls="p-showcase" aria-selected="false" tabindex="-1">Showcase</button>
+        <button class="tab" role="tab" id="t-spotlight" aria-controls="p-spotlight" aria-selected="false" tabindex="-1">Spotlight</button>
+        <button class="tab" role="tab" id="t-sidebar" aria-controls="p-sidebar" aria-selected="false" tabindex="-1">Sidebar</button>
+      </div>
+      <figure class="panel" role="tabpanel" id="p-showcase" aria-labelledby="t-showcase" hidden><img src="shots/home_showcase.jpg" alt="Showcase layout" width="1600" height="900" loading="lazy"><figcaption><strong>Showcase.</strong> Your name, the weather and your apps, laid out like a magazine cover.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-stage" aria-labelledby="t-stage"><img src="shots/home_stage.jpg" alt="Stage layout" width="1600" height="900" loading="lazy"><figcaption><strong>Stage.</strong> A big clock in the middle and your apps in a carousel below.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-spotlight" aria-labelledby="t-spotlight" hidden><img src="shots/home_spotlight.jpg" alt="Spotlight layout" width="1600" height="900" loading="lazy"><figcaption><strong>Spotlight.</strong> The app you're on, shown big, with everything else a press away.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-sidebar" aria-labelledby="t-sidebar" hidden><img src="shots/home_sidebar.jpg" alt="Sidebar layout" width="1600" height="900" loading="lazy"><figcaption><strong>Sidebar.</strong> A menu down the side and a tidy grid of apps.</figcaption></figure>
     </div>
   </section>
 
-  <section id="look">
-    <div class="wrap">
-      <h2>Have a look</h2>
-      <p class="sub">Four home layouts and four ways to play music. Pick yours in Settings → Appearance.</p>
-      <div class="gallery">
-        <figure><img src="shots/home_showcase.jpg" alt="Showcase home: a large name and date, weather, now playing and a row of apps over a photo wallpaper" loading="lazy" width="1600" height="900"><figcaption><strong>Showcase</strong><span>Your name, the weather and your apps, laid out like a magazine cover.</span></figcaption></figure>
-        <figure><img src="shots/home_stage.jpg" alt="Stage home: a huge clock in the middle with an app carousel below" loading="lazy" width="1600" height="900"><figcaption><strong>Stage</strong><span>A big clock in the middle and your apps in a carousel.</span></figcaption></figure>
-        <figure><img src="shots/home_spotlight.jpg" alt="Spotlight home: the selected app shown large with a row of apps below" loading="lazy" width="1600" height="900"><figcaption><strong>Spotlight</strong><span>The app you're on, shown big, with everything else a press away.</span></figcaption></figure>
-        <figure><img src="shots/home_sidebar.jpg" alt="Sidebar home: a menu rail on the left, the clock and a grid of apps" loading="lazy" width="1600" height="900"><figcaption><strong>Sidebar</strong><span>A menu down the side and a tidy grid of apps.</span></figcaption></figure>
-        <figure><img src="shots/player_centred.jpg" alt="The music player with the cover, song name, scrolling lyrics and play controls" loading="lazy" width="1600" height="900"><figcaption><strong>Lyrics</strong><span>Words that follow the song, line by line.</span></figcaption></figure>
-        <figure><img src="shots/player_dock.jpg" alt="The music player with lyrics in the middle and a dock along the bottom coloured from the album art" loading="lazy" width="1600" height="900"><figcaption><strong>Dock</strong><span>The words up front and the controls in a dock that takes on the album's colours.</span></figcaption></figure>
-        <figure><img src="shots/player_vinyl.jpg" alt="Vinyl mode: a spinning record and tone arm beside the song name" loading="lazy" width="1600" height="900"><figcaption><strong>Vinyl</strong><span>Your music as a record on a turntable.</span></figcaption></figure>
-        <figure><img src="shots/player_party.jpg" alt="Party mode: large lyrics with light bars dancing round the edges of the screen" loading="lazy" width="1600" height="900"><figcaption><strong>Party</strong><span>Light bars round the screen that dance to the music.</span></figcaption></figure>
-      </div>
+  <section id="music">
+    <div class="head wrap rise">
+      <h2>Music that fills the screen.</h2>
+      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen with the cover, the controls and the words.</p>
+    </div>
+    <div class="bento wide">
+      <article class="tile rise"><div class="copy"><h3>Lyrics, in time.</h3><p>The words follow the song, line by line.</p></div><img src="shots/player_centred.jpg" alt="The player with the cover, song name, lyrics and controls" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><h3>The Dock.</h3><p>The controls rest in a bar that takes on the album's colours.</p></div><img src="shots/player_dock.jpg" alt="Lyrics above a dock coloured from the album art" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><h3>Vinyl.</h3><p>Your song as a record turning on a turntable.</p></div><img src="shots/player_vinyl.jpg" alt="A spinning record and tone arm beside the song name" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><h3>Party.</h3><p>Light bars round the screen that dance to the beat.</p></div><img src="shots/player_party.jpg" alt="Big lyrics with light bars round the edges" width="1600" height="900" loading="lazy"></article>
     </div>
   </section>
 
   <section id="features">
-    <div class="wrap">
-      <h2>What's inside</h2>
-      <ul class="features">
-        <li><strong>Now Playing</strong><span>See and control what Spotify, SoundCloud and other music apps are playing.</span></li>
-        <li><strong>Lyrics</strong><span>Timed lyrics for most songs, fetched as they play.</span></li>
-        <li><strong>Weather and clock</strong><span>12- or 24-hour time, today's weather and the next few hours.</span></li>
-        <li><strong>Party lights</strong><span>Coloured bars round the screen, even around a YouTube video.</span></li>
-        <li><strong>Smart home</strong><span>Turn Smart Life lights on and off from the TV, if you have them.</span></li>
-        <li><strong>December extras</strong><span>A festive look and a countdown to Christmas, all month.</span></li>
-      </ul>
+    <div class="head wrap rise">
+      <h2>Everything at a glance.</h2>
+    </div>
+    <div class="grid wrap">
+      <div class="feature rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Clock and weather</h3><p>12- or 24-hour time, today's weather and the hours ahead.</p></div>
+      <div class="feature rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>Now Playing</h3><p>See and control the music from any app, right from Home.</p></div>
+      <div class="feature rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Party lights</h3><p>Colour round the edges of the screen, even around a YouTube video.</p></div>
+      <div class="feature rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg><h3>Smart home</h3><p>Turn Smart Life lights on and off from the sofa.</p></div>
+      <div class="feature rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg><h3>Scenic wallpapers</h3><p>A new photograph through the day, credited to the photographer.</p></div>
+      <div class="feature rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Private by design</h3><p>No account and no tracking. Your settings stay on your TV.</p></div>
     </div>
   </section>
 
-  <section id="help" class="notes">
-    <div class="wrap">
-      <h2>If Home doesn't offer it</h2>
-      <p>Many Android TVs, and Google TV, don't let you pick a different home screen from Settings. The app still works from your apps list; to make it the home screen, someone with a computer can run the setup script from the project over the network, which turns the TV's own launcher off (and can turn it back on). The same script turns on Now Playing on TVs that hide that setting.</p>
-      <p>Updates: download it again the same way; it installs over the old one and keeps your settings.</p>
-      <p>Privacy: there's no account and no tracking. Your name, settings and smart home login stay on your TV.</p>
-      <p>To check the file: SHA-256 <code>576466da04944a4101dab7e477a1b5aedf3a8ea3eecae977fc34c57025ee14a6</code></p>
+  <section id="december" class="season">
+    <div class="head wrap rise">
+      <h2>Dressed for <span class="warm">December.</span></h2>
+      <p>From the first of December to Christmas Day, Home puts on festive photos, a holly greeting, a few small decorations and a countdown to the day. On the 26th it goes back to normal.</p>
+    </div>
+    <div class="pair wide">
+      <img class="rise" src="shots/christmas_showcase.jpg" alt="Showcase in December: a festive photo, Season's Greetings and days to Christmas" width="1600" height="900" loading="lazy">
+      <img class="rise" src="shots/christmas_stage.jpg" alt="Stage in December with a Christmas tree photo and a garland round the music pill" width="1600" height="900" loading="lazy">
+    </div>
+    <p class="note wrap">Prefer it plain? Turn off Christmas decorations in Settings → Appearance.</p>
+  </section>
+
+  <section id="install">
+    <div class="head wrap rise">
+      <h2>Installed in two minutes.</h2>
+      <p>Android TV has no web browser, so the free Downloader app fetches it for you.</p>
+    </div>
+    <ol class="steps wrap">
+      <li class="rise"><h3>Get Downloader</h3><p>In the Play Store on your TV, search for <b>Downloader</b> and install it.</p></li>
+      <li class="rise"><h3>Type the address</h3><p>Open it and type <b>smithnathaniel.github.io/tv/app.apk</b>, then press Go.</p></li>
+      <li class="rise"><h3>Install</h3><p>If the TV asks, allow Downloader to install apps, then choose Install.</p></li>
+      <li class="rise"><h3>Make it home</h3><p>Press Home on the remote, pick Personal TV Home, then Always.</p></li>
+    </ol>
+  </section>
+
+  <section id="questions">
+    <div class="head wrap rise"><h2>Questions.</h2></div>
+    <div class="faq wrap">
+      <details><summary>Home doesn't let me choose it</summary><div class="answer"><p>Many Android TVs, and Google TV, have no setting for the home screen. The app still opens from your apps list. To make it the home screen, someone with a computer can run the setup script from the project over the network: it turns the TV's own home screen off, and can turn it back on.</p></div></details>
+      <details><summary>Music doesn't show on Home</summary><div class="answer"><p>Choose Allow on the Now Playing card, then turn Personal TV Home on under Notification access. If your TV hides that screen, the same setup script turns it on.</p></div></details>
+      <details><summary>How do I update?</summary><div class="answer"><p>Download it again the same way. It installs over the old one and keeps your settings.</p></div></details>
+      <details><summary>What does it know about me?</summary><div class="answer"><p>Only what you tell it, and it keeps that on the TV: your name, your settings and, if you use it, your smart home login, stored encrypted. There's no account and nothing is tracked.</p></div></details>
+      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>576466da04944a4101dab7e477a1b5aedf3a8ea3eecae977fc34c57025ee14a6</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap rise">
+      <h2>Make your TV feel like home.</h2>
+      <p>Free, for Android TV 8.0 and later.</p>
+      <div class="actions"><a class="cta" href="app.apk" download>Download</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Personal TV Home · updated 9 December 2026</span>
-    <span><a href="https://github.com/SmithNathaniel/PersonalTVHome">Source on GitHub</a> · Wallpaper photos from Unsplash, credited in the app</span>
+    <span>Personal TV Home · Updated 9 December 2026</span>
+    <span>Wallpaper photographs from Unsplash, credited in the app · <a href="https://github.com/SmithNathaniel/PersonalTVHome">Source</a></span>
   </div>
 </footer>
 
+<script>
+// Layout tabs: ◀ ▶ on the remote (or arrow keys) move between them, and the picture follows.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  function pick(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      pick(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+})();
+
+// Sections rise gently into view; with no IntersectionObserver (some TV browsers) everything just shows.
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rise').forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
