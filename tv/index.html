@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal TV Home — a calm home screen for Android TV</title>
+<meta name="description" content="A calm, cinematic home screen for Android TV: scenic wallpapers, a big clock, your apps, and a full-screen music player with lyrics. Free to download.">
+<meta property="og:title" content="Personal TV Home">
+<meta property="og:description" content="A calm, cinematic home screen for Android TV. Free to download.">
+<meta property="og:image" content="shots/home_stage.jpg">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter_regular.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(fonts/inter_semibold.woff2) format("woff2"); }
+@font-face { font-family: "Inter Display"; font-weight: 600; font-display: swap; src: url(fonts/inter_display_semibold.woff2) format("woff2"); }
+
+:root {
+  --ground: #0b0d12;
+  --panel: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f1ea;
+  --muted: rgba(244, 241, 234, 0.68);
+  --gold: #f2c46d;
+  --gold-ink: #1d1505;
+  --radius: 22px;
+  /* Sized for a TV across the room, and still sensible on a phone. */
+  font-size: clamp(16px, 1.15vw + 8px, 24px);
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); color: var(--text); }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2 { font-family: "Inter Display", "Inter", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; margin: 0; }
+
+/* A remote moves focus from link to link: make where it is impossible to miss. */
+a:focus, a:focus-visible { outline: 4px solid var(--gold); outline-offset: 6px; border-radius: 14px; }
+
+.wrap { width: min(1440px, 100% - 2 * clamp(20px, 5vw, 96px)); margin-inline: auto; }
+
+/* Hero: the app's own home screen behind the words. */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: url(shots/home_stage.jpg) center / cover no-repeat;
+  filter: blur(2px) saturate(1.1); transform: scale(1.03);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(11, 13, 18, 0.94) 0%, rgba(11, 13, 18, 0.78) 45%, rgba(11, 13, 18, 0.35) 100%),
+    linear-gradient(180deg, transparent 60%, var(--ground) 100%);
+}
+.hero .wrap { padding-block: clamp(48px, 9vh, 120px) clamp(56px, 11vh, 140px); }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; color: var(--muted); margin-bottom: 2.2rem; }
+.brand img { width: 2.2rem; height: 2.2rem; border-radius: 0.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 5.2vw, 5rem); max-width: 14ch; }
+.lede { font-size: 1.3rem; color: var(--muted); max-width: 34ch; margin: 1.2rem 0 2.4rem; }
+
+.download {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  background: var(--gold); color: var(--gold-ink); text-decoration: none;
+  font-weight: 600; font-size: 1.35rem; padding: 1rem 2rem; border-radius: 999px;
+  box-shadow: 0 10px 40px rgba(242, 196, 109, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.download:hover, .download:focus { transform: scale(1.04); box-shadow: 0 14px 50px rgba(242, 196, 109, 0.42); }
+.download svg { width: 1.4rem; height: 1.4rem; }
+.meta { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+
+/* The one thing to type on a TV, big enough to read from the sofa. */
+.type-this {
+  margin-top: 2.6rem; display: inline-block;
+  background: rgba(11, 13, 18, 0.6); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem 1.4rem; backdrop-filter: blur(8px);
+}
+.type-this span { display: block; color: var(--muted); font-size: 0.9rem; }
+.type-this code { font-family: inherit; font-weight: 600; font-size: 1.5rem; letter-spacing: 0.01em; color: var(--text); }
+.type-this { max-width: 100%; }
+.type-this code { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .type-this code { font-size: 1.15rem; } }
+
+section { padding-block: clamp(48px, 8vh, 110px); }
+section h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); margin-bottom: 0.6rem; }
+.sub { color: var(--muted); max-width: 52ch; margin: 0 0 2.2rem; font-size: 1.1rem; }
+
+/* Install steps. */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); counter-reset: step; }
+.steps li { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.6rem; counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; margin-bottom: 1rem;
+  background: rgba(242, 196, 109, 0.16); color: var(--gold); font-weight: 600;
+}
+.steps h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.steps p { margin: 0; color: var(--muted); }
+.steps code { font-family: inherit; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+
+/* Screenshots. */
+.gallery { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.gallery figure { margin: 0; }
+.gallery img { border-radius: 16px; border: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.gallery figcaption { margin-top: 0.7rem; }
+.gallery figcaption strong { display: block; }
+.gallery figcaption span { color: var(--muted); font-size: 0.95rem; }
+
+.features { display: grid; gap: 1rem 2.4rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.features li { border-top: 1px solid var(--line); padding-top: 1rem; }
+.features strong { display: block; margin-bottom: 0.2rem; }
+.features span { color: var(--muted); }
+
+.notes { color: var(--muted); font-size: 0.95rem; }
+.notes p { max-width: 70ch; }
+.notes code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; word-break: break-all; color: var(--text); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="icon.svg" alt="">Personal TV Home</div>
+    <h1>A calm home screen for your TV.</h1>
+    <p class="lede">Scenic wallpapers, a big clock, your favourite apps up front, and a full-screen music player with lyrics.</p>
+    <a class="download" href="app.apk" autofocus download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      Download for Android TV
+    </a>
+    <p class="meta">Version 1.0.0 · 13.7 MB · Android TV 8.0 or later · Free</p>
+    <div class="type-this">
+      <span>On your TV, type this into the Downloader app:</span>
+      <code>smithnathaniel.github.io/tv/app.apk</code>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="install">
+    <div class="wrap">
+      <h2>Install it on your TV</h2>
+      <p class="sub">Android TV doesn't come with a browser, so the free Downloader app does the fetching. It takes about two minutes.</p>
+      <ol class="steps">
+        <li><h3>Get Downloader</h3><p>On your TV, open the Play Store, search for <code>Downloader</code> (the orange one by AFTVnews) and install it.</p></li>
+        <li><h3>Type the address</h3><p>Open Downloader and type <code>smithnathaniel.github.io/tv/app.apk</code>, then press Go.</p></li>
+        <li><h3>Allow and install</h3><p>If the TV asks, let Downloader install unknown apps, then choose Install.</p></li>
+        <li><h3>Make it your home</h3><p>Press Home on your remote and pick Personal TV Home, then Always. Some TVs need a few extra steps (see below).</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="look">
+    <div class="wrap">
+      <h2>Have a look</h2>
+      <p class="sub">Four home layouts and four ways to play music. Pick yours in Settings → Appearance.</p>
+      <div class="gallery">
+        <figure><img src="shots/home_showcase.jpg" alt="Showcase home: a large name and date, weather, now playing and a row of apps over a photo wallpaper" loading="lazy" width="1600" height="900"><figcaption><strong>Showcase</strong><span>Your name, the weather and your apps, laid out like a magazine cover.</span></figcaption></figure>
+        <figure><img src="shots/home_stage.jpg" alt="Stage home: a huge clock in the middle with an app carousel below" loading="lazy" width="1600" height="900"><figcaption><strong>Stage</strong><span>A big clock in the middle and your apps in a carousel.</span></figcaption></figure>
+        <figure><img src="shots/home_spotlight.jpg" alt="Spotlight home: the selected app shown large with a row of apps below" loading="lazy" width="1600" height="900"><figcaption><strong>Spotlight</strong><span>The app you're on, shown big, with everything else a press away.</span></figcaption></figure>
+        <figure><img src="shots/home_sidebar.jpg" alt="Sidebar home: a menu rail on the left, the clock and a grid of apps" loading="lazy" width="1600" height="900"><figcaption><strong>Sidebar</strong><span>A menu down the side and a tidy grid of apps.</span></figcaption></figure>
+        <figure><img src="shots/player_centred.jpg" alt="The music player with the cover, song name, scrolling lyrics and play controls" loading="lazy" width="1600" height="900"><figcaption><strong>Lyrics</strong><span>Words that follow the song, line by line.</span></figcaption></figure>
+        <figure><img src="shots/player_dock.jpg" alt="The music player with lyrics in the middle and a dock along the bottom coloured from the album art" loading="lazy" width="1600" height="900"><figcaption><strong>Dock</strong><span>The words up front and the controls in a dock that takes on the album's colours.</span></figcaption></figure>
+        <figure><img src="shots/player_vinyl.jpg" alt="Vinyl mode: a spinning record and tone arm beside the song name" loading="lazy" width="1600" height="900"><figcaption><strong>Vinyl</strong><span>Your music as a record on a turntable.</span></figcaption></figure>
+        <figure><img src="shots/player_party.jpg" alt="Party mode: large lyrics with light bars dancing round the edges of the screen" loading="lazy" width="1600" height="900"><figcaption><strong>Party</strong><span>Light bars round the screen that dance to the music.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <ul class="features">
+        <li><strong>Now Playing</strong><span>See and control what Spotify, SoundCloud and other music apps are playing.</span></li>
+        <li><strong>Lyrics</strong><span>Timed lyrics for most songs, fetched as they play.</span></li>
+        <li><strong>Weather and clock</strong><span>12- or 24-hour time, today's weather and the next few hours.</span></li>
+        <li><strong>Party lights</strong><span>Coloured bars round the screen, even around a YouTube video.</span></li>
+        <li><strong>Smart home</strong><span>Turn Smart Life lights on and off from the TV, if you have them.</span></li>
+        <li><strong>December extras</strong><span>A festive look and a countdown to Christmas, all month.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="help" class="notes">
+    <div class="wrap">
+      <h2>If Home doesn't offer it</h2>
+      <p>Many Android TVs, and Google TV, don't let you pick a different home screen from Settings. The app still works from your apps list; to make it the home screen, someone with a computer can run the setup script from the project over the network, which turns the TV's own launcher off (and can turn it back on). The same script turns on Now Playing on TVs that hide that setting.</p>
+      <p>Updates: download it again the same way; it installs over the old one and keeps your settings.</p>
+      <p>Privacy: there's no account and no tracking. Your name, settings and smart home login stay on your TV.</p>
+      <p>To check the file: SHA-256 <code>576466da04944a4101dab7e477a1b5aedf3a8ea3eecae977fc34c57025ee14a6</code></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Personal TV Home · updated 9 December 2026</span>
+    <span><a href="https://github.com/SmithNathaniel/PersonalTVHome">Source on GitHub</a> · Wallpaper photos from Unsplash, credited in the app</span>
+  </div>
+</footer>
+
+</body>
+</html>
