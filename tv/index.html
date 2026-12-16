@@ -205,6 +205,10 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 .phones img { width: min(30%, 13.5rem); aspect-ratio: 390 / 760; object-fit: cover; border-radius: clamp(14px, 2vw, 30px) clamp(14px, 2vw, 30px) 0 0; border: clamp(4px, 0.6vw, 8px) solid #1d1d21; border-bottom: 0; }
 .phones img:nth-child(2) { width: min(34%, 15.5rem); }
 .phones.one img { width: min(62%, 15rem); aspect-ratio: 684 / 1334; }
+/* Heads-up: the phone held sideways, so its pictures are landscape, framed all round like a phone. */
+.sideways { display: flex; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 28px); padding: clamp(20px, 3.5vw, 44px) clamp(16px, 3vw, 40px); flex: 1; min-width: 0; flex-wrap: wrap; }
+.sideways img { width: min(46%, 24rem); aspect-ratio: 760 / 390; object-fit: cover; border-radius: clamp(14px, 2vw, 28px); border: clamp(4px, 0.6vw, 8px) solid #1d1d21; }
+@media (max-width: 760px) { .sideways img { width: 100%; } }
 @media (min-width: 761px) { .bento.lead { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
 .tile p b { color: var(--text); font-weight: 600; }
 
@@ -303,7 +307,7 @@ footer a { color: var(--secondary); }
           </a>
           <a class="more" href="#install">How to install</a>
         </div>
-        <p class="facts"><span>Free</span><span>Version 1.0.0</span><span>13.7 MB</span><span>Android TV 8.0+</span></p>
+        <p class="facts"><span>Free</span><span>Version 1.0.0</span><span>14.8 MB</span><span>Android TV 8.0+</span></p>
       </div>
       <div class="tv rise"><img src="shots/home_showcase.jpg" alt="Personal TV Home on a TV: a good-evening greeting, the date, weather, now playing and a row of apps over a night-time street photo" width="1600" height="900"></div>
     </div>
@@ -317,8 +321,8 @@ footer a { color: var(--secondary); }
 
   <section id="layouts">
     <div class="head wrap rise">
-      <span class="label">Four layouts</span>
-      <h2>Four ways to arrive home.</h2>
+      <span class="label">Five layouts</span>
+      <h2>Five ways to arrive home.</h2>
       <p>Choose one in Settings → Appearance. Each keeps the clock, the weather and your apps exactly where you expect them.</p>
     </div>
     <div class="wide rise">
@@ -327,11 +331,13 @@ footer a { color: var(--secondary); }
         <button class="tab" role="tab" id="t-showcase" aria-controls="p-showcase" aria-selected="false" tabindex="-1">Showcase</button>
         <button class="tab" role="tab" id="t-spotlight" aria-controls="p-spotlight" aria-selected="false" tabindex="-1">Spotlight</button>
         <button class="tab" role="tab" id="t-sidebar" aria-controls="p-sidebar" aria-selected="false" tabindex="-1">Sidebar</button>
+        <button class="tab" role="tab" id="t-classic" aria-controls="p-classic" aria-selected="false" tabindex="-1">Classic</button>
       </div>
       <figure class="panel" role="tabpanel" id="p-stage" aria-labelledby="t-stage"><img src="shots/home_stage.jpg" alt="Stage layout" width="1600" height="900" loading="lazy"><figcaption><strong>Stage.</strong> A big clock in the middle and your apps in a carousel below.</figcaption></figure>
       <figure class="panel" role="tabpanel" id="p-showcase" aria-labelledby="t-showcase" hidden><img src="shots/home_showcase.jpg" alt="Showcase layout" width="1600" height="900" loading="lazy"><figcaption><strong>Showcase.</strong> Your name, the weather and your apps, laid out like a magazine cover.</figcaption></figure>
       <figure class="panel" role="tabpanel" id="p-spotlight" aria-labelledby="t-spotlight" hidden><img src="shots/home_spotlight.jpg" alt="Spotlight layout" width="1600" height="900" loading="lazy"><figcaption><strong>Spotlight.</strong> The app you're on, shown big, with everything else a press away.</figcaption></figure>
       <figure class="panel" role="tabpanel" id="p-sidebar" aria-labelledby="t-sidebar" hidden><img src="shots/home_sidebar.jpg" alt="Sidebar layout" width="1600" height="900" loading="lazy"><figcaption><strong>Sidebar.</strong> A menu down the side and a tidy grid of apps.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-classic" aria-labelledby="t-classic" hidden><img src="shots/home_classic.jpg" alt="Classic layout" width="1600" height="900" loading="lazy"><figcaption><strong>Classic.</strong> The time and weather up top, the photo in full, and your apps in a dock along the bottom.</figcaption></figure>
     </div>
   </section>
 
@@ -379,12 +385,13 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Game night</span>
       <h2>Charades Showdown.</h2>
-      <p>The TV keeps time and score; phones are the controllers. Scan to join over Wi-Fi, no app needed. Play with one phone passed round, one per team, or everyone's own.</p>
+      <p>The TV keeps time and score; phones are the controllers. Scan to join over Wi-Fi, no app needed. Play with one phone passed round, one per team, or everyone's own, in two styles: Classic, where one player acts the word out, or Heads-up, where the guesser wears it on their forehead.</p>
     </div>
     <div class="bento wide">
       <article class="tile rise"><div class="copy"><span class="label">Join</span><h3>Scan, pick a team, play.</h3><p>Two to four teams, your own team names and players, and the length of each turn.</p></div><img src="shots/charades_lobby.jpg" alt="The Charades lobby on the TV: a QR code to join, and Team Red, Blue and Green each with a phone" width="1600" height="900" loading="lazy"></article>
       <article class="tile rise"><div class="copy"><span class="label">Act it out</span><h3>A clock the whole room can see.</h3><p>A countdown in the team's colour, the scores, and a cheer for every right answer.</p></div><img src="shots/charades_playing.jpg" alt="Team Red's turn on the TV: a big countdown ring, the scores and a +1 for a correct guess" width="1600" height="900" loading="lazy"></article>
-      <article class="tile full rise"><div class="copy"><span class="label">On the phone</span><h3>Only the actor sees the word.</h3><p>The word never shows on the TV. Tap Correct or Skip, see the turn's words after, then pass the phone on. Over 300 family-friendly prompts, South African favourites included, and none repeat in a night.</p></div><div class="phones"><img src="shots/phone_pass.jpg" alt="Phone: pass the phone to Team Red, with a big Start turn button" width="780" height="1520" loading="lazy"><img src="shots/phone_word.jpg" alt="Phone: the secret word with a timer and Correct, Skip, Pause and End turn buttons" width="780" height="1520" loading="lazy"><img src="shots/phone_summary.jpg" alt="Phone: Team Red +3, with the words they guessed and skipped" width="780" height="1520" loading="lazy"></div></article>
+      <article class="tile full rise"><div class="copy"><span class="label">Classic · On the phone</span><h3>Only the actor sees the word.</h3><p>The word never shows on the TV. Tap Correct or Skip, see the turn's words after, then pass the phone on. Over 300 family-friendly prompts, South African favourites included, and none repeat in a night.</p></div><div class="phones"><img src="shots/phone_pass.jpg" alt="Phone: pass the phone to Team Red, with a big Start turn button" width="780" height="1520" loading="lazy"><img src="shots/phone_word.jpg" alt="Phone: the secret word with a timer and Correct, Skip, Pause and End turn buttons" width="780" height="1520" loading="lazy"><img src="shots/phone_summary.jpg" alt="Phone: Team Red +3, with the words they guessed and skipped" width="780" height="1520" loading="lazy"></div></article>
+      <article class="tile full rise"><div class="copy"><span class="label">Heads-up</span><h3>Wear the word, guess it.</h3><p>The guesser holds the phone to their forehead while their team describes the word without saying it. Tilt down when you get it, tilt up to pass: the screen flashes, buzzes and moves on. The word fills the screen sideways and shrinks to fit, however long it is.</p></div><div class="sideways"><img src="shots/phone_headsup_word.jpg" alt="Phone held sideways: Robot (traffic light) in huge white letters, with a timer and small Pass and Correct buttons" width="1520" height="780" loading="lazy"><img src="shots/phone_headsup_good.jpg" alt="Phone held sideways: the screen flashes green with Correct!" width="1520" height="780" loading="lazy"></div></article>
     </div>
   </section>
 
@@ -411,7 +418,7 @@ footer a { color: var(--secondary); }
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg></span><h3>Movie lights</h3><p>Netflix dims the room for a film and brings it back after.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg></span><h3>Scenic wallpapers</h3><p>A new photograph through the day, credited to the photographer.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Photos from your phone</h3><p>Scan a code and send photos to the TV over your own Wi-Fi.</p></div>
-      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10.5" r="0.8"/><circle cx="17.5" cy="12.5" r="0.8"/><path d="M7 5h10a5 5 0 0 1 4.9 6l-1 5a3 3 0 0 1-5.3 1.2L14 15h-4l-1.6 2.2A3 3 0 0 1 3.1 16l-1-5A5 5 0 0 1 7 5Z"/></svg></span><h3>Party games</h3><p>Charades Showdown for two to four teams, with phones as controllers.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10.5" r="0.8"/><circle cx="17.5" cy="12.5" r="0.8"/><path d="M7 5h10a5 5 0 0 1 4.9 6l-1 5a3 3 0 0 1-5.3 1.2L14 15h-4l-1.6 2.2A3 3 0 0 1 3.1 16l-1-5A5 5 0 0 1 7 5Z"/></svg></span><h3>Party games</h3><p>Charades Showdown for two to four teams, Classic or Heads-up, with phones as controllers.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Home, set from the app</h3><p>Settings → Home screen makes it your home screen on most TVs.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Private by design</h3><p>No account and no tracking. Your settings stay on your TV.</p></div>
     </div>
@@ -421,13 +428,22 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Seasonal</span>
       <h2>Dressed for <span class="warm">December.</span></h2>
-      <p>From the first of December to Christmas Day, Home puts on festive photos, a holly greeting, a few small decorations and a countdown to the day. On the 26th it goes back to normal.</p>
+      <p>From the first of December to Christmas Day, Home puts on festive photos, a holly greeting, a few small decorations and a countdown to the day. Then it changes for New Year's week: fireworks and sparklers, gold sparks and a line counting down the year. On the 3rd of January it goes back to normal.</p>
     </div>
     <div class="pair wide">
       <img class="shot rise" src="shots/christmas_sidebar.jpg" alt="Sidebar in December: the menu down the side over a photo of Christmas lights, with a festive greeting" width="1600" height="900" loading="lazy">
       <img class="shot rise" src="shots/christmas_stage.jpg" alt="Stage in December over a lit Christmas tree and a nutcracker, with a garland round the music pill" width="1600" height="900" loading="lazy">
     </div>
-    <p class="note wrap">Prefer it plain? Turn off Christmas decorations in Settings → Appearance.</p>
+    <div class="head wrap rise" style="margin-top: clamp(2.5rem, 6vw, 5rem)">
+      <span class="label">26 December to 2 January</span>
+      <h2>Then, <span class="warm">New Year.</span></h2>
+      <p>Midnight on the 31st gets its own moment: the last ten seconds count down across the whole screen, then Happy New Year for a minute. One press of the remote closes it.</p>
+    </div>
+    <div class="pair wide">
+      <img class="shot rise" src="shots/newyear_showcase.jpg" alt="Showcase in New Year's week over a photo of sparklers, with gold sparks and 3 days to New Year" width="1600" height="900" loading="lazy">
+      <img class="shot rise" src="shots/newyear_midnight.jpg" alt="The midnight countdown: a huge 10 over fireworks, counting down to 2027" width="1600" height="900" loading="lazy">
+    </div>
+    <p class="note wrap">Prefer it plain? Turn off Holiday decorations in Settings → Appearance.</p>
   </section>
 
   <section id="install">
@@ -451,15 +467,17 @@ footer a { color: var(--secondary); }
       <details><summary>How do phones join Charades or send photos?</summary><div class="answer"><p>The TV shows a QR code. A phone on the same Wi-Fi scans it and opens a page served by the TV itself: no app to install and nothing sent over the internet. Each code is new and stops working when you close the screen.</p></div></details>
       <details><summary>Music doesn't show on Home</summary><div class="answer"><p>Choose Allow on the Now Playing card, then turn Personal TV Home on under Notification access. If your TV hides that screen, the same setup script turns it on.</p></div></details>
       <details><summary>How do I update?</summary><div class="answer"><p>Download it again the same way. It installs over the old one and keeps your settings.</p></div></details>
+      <details><summary>Why does Heads-up open a secure page?</summary><div class="answer"><p>Phone browsers only share the motion sensor with secure (https) pages. For Heads-up, the TV fetches a free certificate from local-ip.sh and serves the game at an address like <code>192-168-1-4.local-ip.sh</code>, which points back to the TV on your own Wi-Fi. The game still runs between your phone and your TV. If the secure page can't open, the game carries on with Correct and Pass buttons.</p></div></details>
       <details><summary>What does it know about me?</summary><div class="answer"><p>Only what you tell it, and it keeps that on the TV: your name, your settings, the photos you send it and, if you use it, your smart home login, stored encrypted. There's no account and nothing is tracked.</p></div></details>
-      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>6c294d03bb621caeecd05c43133179d0e7a5f32c9374b008ad6281a0df25ad97</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
+      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>284de70665f4a2ec64adab7262d82b454a326fca1498f35a91dfbe04504e6a85</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
     </div>
   </section>
 
   <section id="about">
     <div class="head wrap rise"><span class="label">About</span><h2>Made for one TV. Shared with yours.</h2></div>
     <div class="about wrap rise">
-      <p>Hi, I'm Nathaniel. I wanted my own TV to open on something calm: a good photo, the time and my apps, without rows of things to watch next. So I made Personal TV Home.</p>
+      <p>Hi, I'm Nathaniel. I never liked the home screen my TV came with: rows of things to watch next that I never asked for, and every update made it a little more frustrating.</p>
+      <p>Then I found out that Android TV lets you replace it with a launcher of your own. So I built the one I wanted: a good photo, the time and my apps, with music, photos, game night and the lights a button away. Calm when you sit down, and nothing pushed at you.</p>
       <p>It's free for anyone to use, with no adverts, no account and no tracking.</p>
     </div>
   </section>
@@ -490,7 +508,7 @@ footer a { color: var(--secondary); }
 
 <footer>
   <div class="wrap">
-    <span>Personal TV Home · Updated 11 December 2026</span>
+    <span>Personal TV Home · Updated 16 December 2026</span>
     <span>Wallpaper photographs from Unsplash, credited in the app · <a href="https://github.com/SmithNathaniel/PersonalTVHome">Source</a></span>
   </div>
 </footer>
