@@ -223,6 +223,12 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 @media (max-width: 760px) { .sideways img { width: 100%; } }
 @media (min-width: 761px) { .bento.lead { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
 .tile p b { color: var(--text); font-weight: 600; }
+/* Your photos on Home: the three portrait looks side by side. */
+.looks-head { margin-top: clamp(48px, 8vh, 88px); margin-bottom: clamp(24px, 4vh, 40px); }
+.looks-head h3 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); letter-spacing: -0.03em; margin-top: 0.7rem; }
+.trio { display: grid; gap: 1.2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .trio { grid-template-columns: 1fr; } }
+.trio .tile h3 { font-size: 1.2rem; }
 
 /* December. */
 .season .pair { display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -382,12 +388,21 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Your photos</span>
       <h2>Your photos, straight from your phone.</h2>
-      <p>Scan the code on the TV, pick photos on your phone and they're on the screen. No app, no account, and nothing goes through the internet.</p>
+      <p>Scan the code on the TV, pick photos on your phone and they're on the screen, as one photo, two or three. No app, no account, and nothing goes through the internet.</p>
     </div>
     <div class="bento lead wide">
       <article class="tile rise"><div class="copy"><span class="label">On the TV</span><h3>Scan the code.</h3><p>Settings → Your photos shows a QR code and every photo you've sent. Keep up to 100 and remove any with the remote.</p></div><img src="shots/photos_tv.jpg" alt="The Your photos screen on the TV: a QR code to scan and three photos sent from a phone" width="1600" height="900" loading="lazy"></article>
       <article class="tile rise"><div class="copy"><span class="label">On your phone</span><h3>Pick, and they're sent.</h3><p>A page from the TV opens on your phone. Choose photos and each one shows "On the TV" as it arrives.</p></div><div class="phones one"><img src="shots/phone_upload.jpg" alt="Phone: Send photos to your TV, with three photos each marked On the TV" width="684" height="1334" loading="lazy"></div></article>
-      <article class="tile full rise"><div class="copy"><span class="label">On Home</span><h3>Your photo, made to fit.</h3><p>Your photos join the wallpapers through the day. Tall photos have three looks in Settings → Appearance: <b>Fit</b> places the whole photo beside the clock, <b>Halftone</b> turns it into a two-colour dot poster, and <b>Depth</b> puts the person in front of the time.</p></div><img src="shots/photos_home.jpg" alt="Home on the Stage layout with a portrait sent from the phone placed beside the clock and blended into the background" width="1600" height="900" loading="lazy"></article>
+    </div>
+    <div class="looks-head head wrap rise">
+      <span class="label">On Home</span>
+      <h3>One photo, two or three.</h3>
+      <p>Tall photos get a look made for each layout, in Settings → Appearance → Portrait photos. Pick which of your photos go where; the rest join the wallpapers through the day.</p>
+    </div>
+    <div class="trio wide">
+      <article class="tile rise"><div class="copy"><span class="label">Single</span><h3>Whole, full height.</h3><p>Your photo as it is, fading into a soft glow of itself.</p></div><img src="shots/photos_single.jpg" alt="Home on the Stage layout with one tall photo, a singer on stage, full height on the right fading into a soft glow" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><span class="label">Diptych</span><h3>Two, side by side.</h3><p>Yours bright, the other dimmed under your name.</p></div><img src="shots/photos_diptych.jpg" alt="Home on the Showcase layout with two tall photos side by side, the left one dimmed under the name" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><span class="label">Triptych</span><h3>Three tall panels.</h3><p>Blended into each other, the clock and cards kept easy to read.</p></div><img src="shots/photos_triptych.jpg" alt="Home on the Sidebar layout with three tall photos as panels behind the clock and app cards" width="1600" height="900" loading="lazy"></article>
     </div>
   </section>
 
@@ -487,7 +502,7 @@ footer a { color: var(--secondary); }
       <details><summary>Why does Heads-up open a secure page?</summary><div class="answer"><p>Phone browsers only share the motion sensor with secure (https) pages. For Heads-up, the TV fetches a free certificate from local-ip.sh and serves the game at an address like <code>192-168-1-4.local-ip.sh</code>, which points back to the TV on your own Wi-Fi. The game still runs between your phone and your TV. If the secure page can't open, the game carries on with Correct and Pass buttons.</p></div></details>
       <details><summary>Which smart lights work?</summary><div class="answer"><p>Lights and plugs in Smart Life (Tuya), connected with your own Tuya cloud keys, and anything in Home Assistant, connected with its https address and a long-lived access token. You can use either or both: their lights appear together, and movie night dims them all.</p></div></details>
       <details><summary>What does it know about me?</summary><div class="answer"><p>Only what you tell it, and it keeps that on the TV: your name, your settings, the photos you send it and, if you use it, your smart home login, stored encrypted. There's no account and nothing is tracked.</p></div></details>
-      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>d92d6d08dfedc5448d5ca64967f8374ba2951158001d093f09925af3733a86ec</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
+      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>d9f2db9affcba9529a13e87f4af1128824e66952ad3abced7124e0eb1b2636f3</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
     </div>
   </section>
 
@@ -528,7 +543,7 @@ footer a { color: var(--secondary); }
 
 <footer>
   <div class="wrap">
-    <span>Personal TV Home · Updated 16 December 2026 · <a href="releases/">Release notes</a></span>
+    <span>Personal TV Home · Updated 17 December 2026 · <a href="releases/">Release notes</a></span>
     <span>Wallpaper photographs from Unsplash, credited in the app · <a href="https://github.com/SmithNathaniel/PersonalTVHome">Source</a></span>
   </div>
 </footer>
