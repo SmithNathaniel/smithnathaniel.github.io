@@ -224,30 +224,47 @@ footer a { color: var(--secondary); }
   var total = document.getElementById('total'), since = document.getElementById('since'), table = document.getElementById('table'), again = document.querySelector('.again');
   function day(d) { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function cell(tag, text) { var c = document.createElement(tag); c.textContent = text; if (tag === 'th') c.scope = 'row'; return c; }
+  function time(d) { return new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+  function saved() { try { return JSON.parse(localStorage.getItem('downloads')); } catch (e) { return null; } }
+  function show(rows) {
+    total.textContent = rows.reduce(function (sum, v) { return sum + v.n; }, 0).toLocaleString('en-GB');
+    since.textContent = 'Since ' + day(rows[rows.length - 1].date);
+    var body = table.tBodies[0];
+    body.textContent = '';
+    rows.forEach(function (v) {
+      var tr = document.createElement('tr');
+      tr.append(cell('th', v.name), cell('td', day(v.date)), cell('td', v.n.toLocaleString('en-GB')));
+      body.append(tr);
+    });
+    table.hidden = false;
+  }
+  // GitHub answers 60 checks an hour per internet connection. Past that, show the last count seen on this device.
+  function missed(reset) {
+    var last = saved(), when = reset ? 'Check again after ' + time(reset * 1000) + '.' : 'Try again in a little while.';
+    if (last) {
+      show(last.rows);
+      since.textContent = 'As of ' + day(last.at) + ', ' + time(last.at) + '. ' + when;
+    } else {
+      total.textContent = '–';
+      since.textContent = "GitHub isn't giving the count right now. " + when;
+      table.hidden = true;
+    }
+  }
   function load() {
     again.disabled = true;
     fetch('https://api.github.com/repos/SmithNathaniel/smithnathaniel.github.io/releases?per_page=100', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
-      .then(function (list) {
-        var rows = list.map(function (v) {
-          return { name: v.tag_name.replace(/^v/, ''), date: v.published_at, n: v.assets.reduce(function (sum, a) { return /\.apk$/.test(a.name) ? sum + a.download_count : sum; }, 0) };
+      .then(function (r) {
+        if (!r.ok) return missed(r.headers.get('x-ratelimit-remaining') === '0' && r.headers.get('x-ratelimit-reset'));
+        return r.json().then(function (list) {
+          var rows = list.map(function (v) {
+            return { name: v.tag_name.replace(/^v/, ''), date: v.published_at, n: v.assets.reduce(function (sum, a) { return /\.apk$/.test(a.name) ? sum + a.download_count : sum; }, 0) };
+          });
+          if (!rows.length) return missed(); // an out-of-date answer: there is always a release
+          show(rows);
+          try { localStorage.setItem('downloads', JSON.stringify({ at: Date.now(), rows: rows })); } catch (e) {}
         });
-        total.textContent = rows.reduce(function (sum, v) { return sum + v.n; }, 0).toLocaleString('en-GB');
-        since.textContent = rows.length ? 'Since ' + day(rows[rows.length - 1].date) : 'Nothing to count yet';
-        var body = table.tBodies[0];
-        body.textContent = '';
-        rows.forEach(function (v) {
-          var tr = document.createElement('tr');
-          tr.append(cell('th', v.name), cell('td', day(v.date)), cell('td', v.n.toLocaleString('en-GB')));
-          body.append(tr);
-        });
-        table.hidden = !rows.length;
       })
-      .catch(function () {
-        total.textContent = '–';
-        since.textContent = "Couldn't reach GitHub. Try again in a little while.";
-        table.hidden = true;
-      })
+      .catch(function () { missed(); })
       .then(function () { again.disabled = false; });
   }
   again.addEventListener('click', load);
