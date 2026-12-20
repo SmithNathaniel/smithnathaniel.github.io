@@ -197,6 +197,10 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 
 /* Features. */
 .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+/* Sixteen cards: rows of four, two or one, so no row is left short. */
+#features .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { #features .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #features .grid { grid-template-columns: 1fr; } }
 .feature { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--hairline); border-radius: 22px; padding: 1.8rem; }
 .feature .icon { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 14px; background: var(--accent-soft); color: var(--gold); margin-bottom: 1.2rem; }
 .feature svg { width: 1.45rem; height: 1.45rem; }
@@ -233,7 +237,12 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 /* December. */
 .season .pair { display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .season .pair { grid-template-columns: 1fr; } }
-.season .note { text-align: center; color: var(--tertiary); font-size: 0.9rem; margin-top: 1.4rem; }
+.ticks { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.5rem; color: var(--secondary); }
+.ticks li { position: relative; padding-left: 1.2rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+#feedback .copy { display: flex; flex-direction: column; flex: 1; }
+#feedback .actions { margin-top: auto; padding-top: 1.7rem; }
+#feedback .note, .season .note { text-align: center; color: var(--tertiary); font-size: 0.9rem; margin-top: 1.4rem; }
 .season .label { color: var(--warm); }
 .season h2 .warm { background: linear-gradient(90deg, var(--warm-from), var(--warm-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -323,7 +332,7 @@ footer a { color: var(--secondary); }
           </a>
           <a class="more" href="#install">How to install</a>
         </div>
-        <p class="facts"><span>Free</span><span><a class="whatsnew" href="releases/">Version 1.4.0 · What's new</a></span><span>15.3 MB</span><span>Android TV 8.0+</span></p>
+        <p class="facts"><span>Free</span><span><a class="whatsnew" href="releases/">Version 1.4.1 · What's new</a></span><span>15.3 MB</span><span>Android TV 8.0+</span></p>
       </div>
       <div class="tv rise"><img src="shots/home_showcase.jpg" alt="Personal TV Home on a TV: a good-evening greeting, the date, weather, now playing and a row of apps over a night-time street photo" width="1600" height="900"></div>
     </div>
@@ -355,16 +364,26 @@ footer a { color: var(--secondary); }
       <figure class="panel" role="tabpanel" id="p-sidebar" aria-labelledby="t-sidebar" hidden><img src="shots/home_sidebar.jpg" alt="Sidebar layout" width="1600" height="900" loading="lazy"><figcaption><strong>Sidebar.</strong> A menu down the side and a tidy grid of apps.</figcaption></figure>
       <figure class="panel" role="tabpanel" id="p-classic" aria-labelledby="t-classic" hidden><img src="shots/home_classic.jpg" alt="Classic layout" width="1600" height="900" loading="lazy"><figcaption><strong>Classic.</strong> The time and weather up top, the photo in full, and your apps in a dock along the bottom.</figcaption></figure>
     </div>
+    <div class="looks-head head wrap rise">
+      <span class="label">All apps</span>
+      <h3>Every app, three ways.</h3>
+      <p>Your apps sort themselves into Watch, Listen, Play and Utilities. Hold OK on any app to add it to your dock, move it or remove it.</p>
+    </div>
+    <div class="trio wide">
+      <article class="tile rise"><div class="copy"><span class="label">Sections</span><h3>One tidy list.</h3><p>Every app under its heading, names below the icons.</p></div><img src="shots/apps_sections.jpg" alt="All apps in Sections: apps listed under Watch, Listen and Play" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><span class="label">Shelves</span><h3>A row for each.</h3><p>Rows that scroll sideways, with the app you're on named big at the top.</p></div><img src="shots/apps_shelves.jpg" alt="All apps in Shelves: a row of apps for each section, with the chosen app named large at the top" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><span class="label">Panel</span><h3>Sections down the side.</h3><p>A glass panel that shows one section at a time.</p></div><img src="shots/apps_panel.jpg" alt="All apps in Panel: a glass panel with the sections on the left and a grid of apps" width="1600" height="900" loading="lazy"></article>
+    </div>
   </section>
 
   <section id="music">
     <div class="head wrap rise">
       <span class="label">Music</span>
       <h2>Music that fills the screen.</h2>
-      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen with the cover, the controls and the words.</p>
+      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen with the cover, the controls and the words. Choose from four player layouts and five styles of controls.</p>
     </div>
     <div class="bento wide">
-      <article class="tile rise"><div class="copy"><span class="label">Lyrics</span><h3>Every word, in time.</h3><p>The words follow the song, line by line.</p></div><img src="shots/player_centred.jpg" alt="The player with the cover, song name, lyrics and controls" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><span class="label">Lyrics</span><h3>Every word, as it's sung.</h3><p>Where a song has word timing, each word lights up in time and a long last note fills for as long as it's held. Other songs follow line by line.</p></div><img src="shots/player_centred.jpg" alt="The player with the cover, song name, lyrics and controls" width="1600" height="900" loading="lazy"></article>
       <article class="tile rise"><div class="copy"><span class="label">Dock</span><h3>Coloured by the cover.</h3><p>The controls rest in a bar that takes on the album's colours.</p></div><img src="shots/player_dock.jpg" alt="Lyrics above a dock coloured from the album art" width="1600" height="900" loading="lazy"></article>
       <article class="tile rise"><div class="copy"><span class="label">Cover frame</span><h3>The song, traced.</h3><p>A line runs round the cover as the song plays, with simple buttons below.</p></div><img src="shots/player_cover_frame.jpg" alt="The cover with a progress line around its edge and play controls below" width="1600" height="900" loading="lazy"></article>
       <article class="tile rise"><div class="copy"><span class="label">Vinyl</span><h3>On the turntable.</h3><p>Your song as a record turning under the arm.</p></div><img src="shots/player_vinyl.jpg" alt="A spinning record and tone arm beside the song name" width="1600" height="900" loading="lazy"></article>
@@ -376,7 +395,7 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">YouTube party</span>
       <h2>Turn a mix into a party.</h2>
-      <p>Play a long mix on YouTube and the screen joins in. Choose the style in Settings → Appearance.</p>
+      <p>Play a long mix on YouTube and the screen joins in, in one of four styles. Watch adds a single beat line and leaves the picture alone, Glow lets colour breathe at the corners, and Listen and Party go further.</p>
     </div>
     <div class="bento wide">
       <article class="tile rise"><div class="copy"><span class="label">Listen</span><h3>For a long mix.</h3><p>The video dims behind a big title, the clock and bars that follow the music.</p></div><img src="shots/youtube_listen.jpg" alt="YouTube Listen: the mix's title, channel and progress large over a dimmed video, with bars along the bottom" width="1600" height="900" loading="lazy"></article>
@@ -406,6 +425,18 @@ footer a { color: var(--secondary); }
     </div>
   </section>
 
+  <section id="videos">
+    <div class="head wrap rise">
+      <span class="label">Play from phone</span>
+      <h2>Your videos, on the big screen.</h2>
+      <p>Back from a concert? Show everyone on the TV, in the quality you filmed it. The video plays straight from your phone over your own Wi-Fi, and nothing is saved on the TV.</p>
+    </div>
+    <div class="bento lead wide">
+      <article class="tile rise"><div class="copy"><span class="label">On the TV</span><h3>Scan, then sit back.</h3><p>Settings → Play from phone shows a code. Friends can scan it too, and everyone's videos line up together.</p></div><img src="shots/video_tv.jpg" alt="The Play from phone screen on the TV: a QR code to scan and four videos from a phone" width="1600" height="900" loading="lazy"></article>
+      <article class="tile rise"><div class="copy"><span class="label">On your phone</span><h3>Tap one to play it.</h3><p>Pause, skip and jump ahead from your phone or the TV remote. No app to install.</p></div><div class="phones one"><img src="shots/phone_video.jpg" alt="Phone: Play on your TV, with three videos, the first one playing on the TV, and play controls" width="684" height="1334" loading="lazy"></div></article>
+    </div>
+  </section>
+
   <section id="charades">
     <div class="head wrap rise">
       <span class="label">Game night</span>
@@ -428,7 +459,7 @@ footer a { color: var(--secondary); }
     </div>
     <div class="bento wide">
       <article class="tile full rise"><div class="copy"><span class="label">Home Dashboard</span><h3>Every light, from the sofa.</h3><p>Smart Life and Home Assistant devices side by side. Switch them on and off, set the brightness and see how much power the room is using today.</p></div><img src="shots/smart_home.jpg" alt="The smart home screen: three lights with brightness and use today, and a Movie mode switch along the bottom" width="1600" height="900" loading="lazy"></article>
-      <article class="tile full rise" style="flex-direction: column; align-items: stretch"><div class="copy"><span class="label">Movie night</span><h3>The room dims itself for Netflix.</h3><p>One of the best reasons to connect your lights. Start a film and the room settles into the mood you choose; pause for snacks and they come up a little; when the credits roll, everything goes back exactly as it was. No reaching for switches, no fumbling in the dark.</p></div>
+      <article class="tile full rise" style="flex-direction: column; align-items: stretch"><div class="copy"><span class="label">Movie night</span><h3>The room dims itself for Netflix.</h3><p>One of the best reasons to connect your lights. Start a film and the room settles into the mood you choose; pause for snacks and they come up a little; when the credits roll, everything goes back exactly as it was. Pick which lights join in, and switch it on for other film apps too, like Prime Video, Disney+, Showmax and Apple TV.</p></div>
         <div class="modes">
           <div class="mode"><span class="level">5%</span><h4>Cinema</h4><p>Lights down to a glow, plain switches off. As close to a theatre as your lounge gets.</p><div class="bar"><i style="width: 5%"></i></div></div>
           <div class="mode"><span class="level">15%</span><h4>Dim</h4><p>Soft enough for the screen to shine, bright enough to find your drink. Switches stay on.</p><div class="bar"><i style="width: 15%"></i></div></div>
@@ -444,13 +475,20 @@ footer a { color: var(--secondary); }
       <h2>Everything at a glance.</h2>
     </div>
     <div class="grid wrap">
-      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Clock and weather</h3><p>12- or 24-hour time, today's weather and the hours ahead.</p></div>
-      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><h3>Now Playing</h3><p>See and control the music from any app, right from Home.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Clock and weather</h3><p>12- or 24-hour time, seconds if you like, and the weather now and in the hours ahead for the place you choose.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><h3>Now Playing</h3><p>See and control what Spotify, YouTube Music, SoundCloud and others are playing, right from Home.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Party lights</h3><p>Colour round the edges of the screen, even around a YouTube video.</p></div>
-      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg></span><h3>Movie lights</h3><p>Netflix dims the room for a film and brings it back after.</p></div>
-      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg></span><h3>Scenic wallpapers</h3><p>A new photograph through the day, credited to the photographer.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg></span><h3>Movie lights</h3><p>Netflix and other film apps dim the room, then bring it back after.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg></span><h3>Scenic wallpapers</h3><p>A new photograph from every 5 minutes to once a day, as bright or as dim as you like.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Photos from your phone</h3><p>Scan a code and send photos to the TV over your own Wi-Fi.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10.5" r="0.8"/><circle cx="17.5" cy="12.5" r="0.8"/><path d="M7 5h10a5 5 0 0 1 4.9 6l-1 5a3 3 0 0 1-5.3 1.2L14 15h-4l-1.6 2.2A3 3 0 0 1 3.1 16l-1-5A5 5 0 0 1 7 5Z"/></svg></span><h3>Party games</h3><p>Charades Showdown for two to four teams, Classic or Heads-up, with phones as controllers.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3Z"/></svg></span><h3>Videos from your phone</h3><p>Play them on the TV in full quality, without saving them there.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="14" width="19" height="6" rx="3"/><path d="M7 17h.01M12 17h.01M17 17h.01M12 4v6M9.5 7.5 12 10l2.5-2.5"/></svg></span><h3>A dock that's yours</h3><p>Add, move and remove apps with the remote, in three sizes.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span><h3>Glass, your way</h3><p>Choose the tint, from Midnight to Rose, and how clear and how blurred the glass is.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span><h3>A player that settles</h3><p>It can open when the music starts, and its buttons fade after five seconds so only the song is left.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><h3>Volume on screen</h3><p>Turn it on once, and the volume shows over any app in the same glass.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><h3>TV settings, close by</h3><p>Picture, sound, network and Cast settings open from the same panel.</p></div>
+      <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19.5h14"/></svg></span><h3>Tells you about updates</h3><p>Home shows a card when there's a new version, with the steps to get it.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Home, set from the app</h3><p>Settings → Home screen makes it your home screen on most TVs.</p></div>
       <div class="feature rise"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Private by design</h3><p>No account and no tracking. Your settings stay on your TV.</p></div>
     </div>
@@ -496,14 +534,31 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise"><span class="label">Help</span><h2>Questions.</h2></div>
     <div class="faq wrap">
       <details><summary>Home doesn't let me choose it</summary><div class="answer"><p>Many Android TVs, and Google TV, have no setting for the home screen. Open Personal TV Home and go to Settings → Home screen: it tries the TV's own choice first, and on TVs that won't change it can set itself up over network debugging, with no computer needed. You can give the TV its old home screen back from the same page.</p></div></details>
-      <details><summary>How do phones join Charades or send photos?</summary><div class="answer"><p>The TV shows a QR code. A phone on the same Wi-Fi scans it and opens a page served by the TV itself: no app to install and nothing sent over the internet. Each code is new and stops working when you close the screen.</p></div></details>
+      <details><summary>How do phones join Charades, or send photos and videos?</summary><div class="answer"><p>The TV shows a QR code. A phone on the same Wi-Fi scans it and opens a page served by the TV itself: no app to install and nothing sent over the internet. Each code is new and stops working when you close the screen.</p></div></details>
       <details><summary>Music doesn't show on Home</summary><div class="answer"><p>Choose Allow on the Now Playing card. The app shows what works on your TV: its own setting, or network debugging where the TV has no setting for it, which is common on Android 8 to 11. Android 8.1 to 10 block it on TVs with little memory.</p></div></details>
+      <details><summary>A video from my phone stops or won't play</summary><div class="answer"><p>Keep the page open and your phone's screen on while it plays: a locked phone stops sending. Big videos need good Wi-Fi, and the TV says so when yours is too slow for one. On iPhone, the page shows how to send a video without converting it first.</p></div></details>
       <details><summary>How do I update?</summary><div class="answer"><p>Download it again the same way. It installs over the old one and keeps your settings. From 1.4 on, Home tells you when there's a new version.</p></div></details>
       <details><summary>Why does Heads-up open a secure page?</summary><div class="answer"><p>Phone browsers only share the motion sensor with secure (https) pages. For Heads-up, the TV fetches a free certificate from local-ip.sh and serves the game at an address like <code>192-168-0-24.local-ip.sh</code>, which points back to the TV on your own Wi-Fi. The game still runs between your phone and your TV. If the secure page can't open, the game carries on with Correct and Pass buttons.</p></div></details>
       <details><summary>Which smart lights work?</summary><div class="answer"><p>Lights and plugs in Smart Life (Tuya), connected with your own Tuya cloud keys, and anything in Home Assistant, connected with its https address and a long-lived access token. You can use either or both: their lights appear together, and movie night dims them all.</p></div></details>
       <details><summary>What does it know about me?</summary><div class="answer"><p>Only what you tell it, and it keeps that on the TV: your name, your settings, the photos you send it and, if you use it, your smart home login, stored encrypted. There's no account and nothing is tracked.</p></div></details>
-      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>b7c921ef4935894c4d62220d06dd327049375a59fc182a38d458360544e044b9</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
+      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>b34deefad6e5515a9eb219c454f63a7b3863ba8e0623f032f907512cf1d3c974</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
     </div>
+  </section>
+
+  <section id="feedback">
+    <div class="head wrap rise">
+      <span class="label">Feedback</span>
+      <h2>Found a bug? Tell me.</h2>
+      <p>Every TV is a little different, so your report really helps. Ideas are just as welcome.</p>
+    </div>
+    <div class="bento wrap">
+      <article class="tile rise"><div class="copy"><span class="label">Something's wrong</span><h3>Report a bug.</h3><p>The form asks for what I need to find it:</p>
+        <ul class="ticks"><li>What happened, and what you expected</li><li>The steps that make it happen again</li><li>Your TV's make, model and Android version</li><li>The app version, in Settings → About Personal TV Home</li></ul>
+        <div class="actions"><a class="cta" href="https://github.com/SmithNathaniel/PersonalTVHome/issues/new?title=Bug%3A%20&amp;body=%2A%2AWhat%20happened%3F%2A%2A%0A%0A%0A%2A%2AWhat%20did%20you%20expect%20instead%3F%2A%2A%0A%0A%0A%2A%2AHow%20can%20I%20make%20it%20happen%20again%3F%2A%2A%0A1.%20%0A%0A%2A%2AYour%20TV%2A%2A%20%28make%20and%20model%29%3A%0A%2A%2AAndroid%20version%2A%2A%20%28Settings%20%E2%86%92%20About%29%3A%0A%2A%2AApp%20version%2A%2A%20%28Settings%20%E2%86%92%20About%20Personal%20TV%20Home%29%3A%0A%0AThis%20page%20is%20public%3A%20please%20leave%20out%20names%2C%20addresses%2C%20passwords%20and%20Wi-Fi%20details%2C%20and%20check%20your%20photos%20for%20them%20too.%0A" target="_blank" rel="noopener">Report a bug</a></div></div></article>
+      <article class="tile rise"><div class="copy"><span class="label">Something's missing</span><h3>Suggest an idea.</h3><p>Tell me what you'd like it to do and when you'd use it. You can also see what others have reported or asked for, and add your voice to theirs.</p>
+        <div class="actions"><a class="cta" href="https://github.com/SmithNathaniel/PersonalTVHome/issues/new?title=Idea%3A%20&amp;body=%2A%2AWhat%20would%20you%20like%20the%20app%20to%20do%3F%2A%2A%0A%0A%0A%2A%2AWhen%20would%20you%20use%20it%3F%2A%2A%0A%0A" target="_blank" rel="noopener">Suggest an idea</a><a class="more" href="https://github.com/SmithNathaniel/PersonalTVHome/issues" target="_blank" rel="noopener">See all reports</a></div></div></article>
+    </div>
+    <p class="note wrap">Reports open on GitHub from your phone or computer, and need a free GitHub account. They are public, so leave out personal details such as addresses and passwords, and check your photos for them too.</p>
   </section>
 
   <section id="about">
@@ -543,7 +598,7 @@ footer a { color: var(--secondary); }
 
 <footer>
   <div class="wrap">
-    <span>Personal TV Home · Updated 20 December 2026 · <a href="releases/">Release notes</a></span>
+    <span>Personal TV Home · Updated 20 December 2026 · <a href="releases/">Release notes</a> · <a href="#feedback">Report a bug</a></span>
     <span>Wallpaper photographs from Unsplash, credited in the app · <a href="https://github.com/SmithNathaniel/PersonalTVHome">Source</a></span>
   </div>
 </footer>
