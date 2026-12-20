@@ -1,0 +1,29 @@
+/* Personal TV Home: the feedback form's look. Pasted into Jotform under Design, CSS. Colours come from site/tv/index.html. */
+html, body, .supernova { background: #08080a !important; color: #f4f2ee !important; }
+.supernova, .jotform-form, .form-all, .form-all input, .form-all textarea, .form-all button { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif !important; }
+.form-all { background: linear-gradient(180deg, #18181c, #111114) !important; color: #f4f2ee !important; border: 1px solid rgba(255, 255, 255, 0.09) !important; border-radius: 24px !important; box-shadow: none !important; }
+.form-header-group { border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important; }
+.header-logo img { content: url("https://smithnathaniel.github.io/tv/icon.svg"); width: 72px !important; height: 72px !important; }
+.form-header { color: #f4f2ee !important; font-weight: 600 !important; letter-spacing: -0.03em !important; }
+.form-subHeader { color: #a7a5a0 !important; }
+.form-label, .form-label-top { color: #f4f2ee !important; font-weight: 600 !important; }
+.form-sub-label { color: #a7a5a0 !important; font-size: 14px !important; }
+.form-required { color: #e6c98f !important; }
+.form-radio-item label { color: #f4f2ee !important; }
+.form-textbox, .form-textarea { background: #08080a !important; color: #f4f2ee !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; border-radius: 12px !important; caret-color: #e6c98f; color-scheme: dark; }
+.form-textbox::placeholder, .form-textarea::placeholder { color: #8f8d88 !important; opacity: 1; }
+.form-textbox:hover, .form-textarea:hover { border-color: #c9a462 !important; box-shadow: none !important; }
+.form-textbox:focus, .form-textarea:focus { border-color: #e6c98f !important; box-shadow: 0 0 0 3px rgba(230, 201, 143, 0.25) !important; outline: none !important; }
+.form-radio { accent-color: #e6c98f; }
+.form-radio-item label::before { background: #08080a !important; border-color: rgba(255, 255, 255, 0.4) !important; }
+.form-radio:checked + label::before { border-color: #e6c98f !important; background: radial-gradient(circle, #e6c98f 0 5px, #08080a 5.5px) !important; }
+.form-radio:checked + label::after { display: none !important; }
+.form-radio:focus + label::before { box-shadow: 0 0 0 3px rgba(230, 201, 143, 0.25) !important; }
+.form-line-active { background: transparent !important; }
+.form-buttons-wrapper { border-top-color: rgba(255, 255, 255, 0.09) !important; }
+.form-submit-button { background: #e6c98f !important; color: #1c1609 !important; border: 0 !important; border-radius: 980px !important; font-weight: 600 !important; text-shadow: none !important; box-shadow: none !important; }
+.form-submit-button:hover, .form-submit-button:focus { background: #f3ddb0 !important; }
+.form-submit-button:focus-visible { outline: 3px solid #e6c98f !important; outline-offset: 4px; }
+.form-line-error { background: rgba(240, 162, 122, 0.1) !important; }
+.form-error-message { background: #f0a27a !important; color: #1c1609 !important; }
+.form-line-error .form-textbox, .form-line-error .form-textarea { border-color: #f0a27a !important; }

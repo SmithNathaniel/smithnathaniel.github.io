@@ -195,6 +195,12 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
   .tile.full img { flex: 1; min-width: 0; margin-top: 0; }
 }
 
+/* The same viewer inside a card, beside a phone. */
+.viewer { padding: 1.5rem; justify-content: center; }
+.viewer .tabs { margin-bottom: 1.5rem; }
+.viewer .panel img { margin-top: 0; }
+@media (max-width: 760px) { .viewer { padding: 1.1rem; } }
+
 /* Features. */
 .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 /* Sixteen cards: rows of four, two or one, so no row is left short. */
@@ -240,6 +246,7 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 .ticks { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.5rem; color: var(--secondary); }
 .ticks li { position: relative; padding-left: 1.2rem; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+#feedback .bento { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 #feedback .copy { display: flex; flex-direction: column; flex: 1; }
 #feedback .actions { margin-top: auto; padding-top: 1.7rem; }
 #feedback .note, .season .note { text-align: center; color: var(--tertiary); font-size: 0.9rem; margin-top: 1.4rem; }
@@ -380,14 +387,25 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Music</span>
       <h2>Music that fills the screen.</h2>
-      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen with the cover, the controls and the words. Choose from four player layouts and five styles of controls.</p>
+      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen. Where a song has word timing, each word lights up as it's sung.</p>
     </div>
-    <div class="bento wide">
-      <article class="tile rise"><div class="copy"><span class="label">Lyrics</span><h3>Every word, as it's sung.</h3><p>Where a song has word timing, each word lights up in time and a long last note fills for as long as it's held. Other songs follow line by line.</p></div><img src="shots/player_centred.jpg" alt="The player with the cover, song name, lyrics and controls" width="1600" height="900" loading="lazy"></article>
-      <article class="tile rise"><div class="copy"><span class="label">Dock</span><h3>Coloured by the cover.</h3><p>The controls rest in a bar that takes on the album's colours.</p></div><img src="shots/player_dock.jpg" alt="Lyrics above a dock coloured from the album art" width="1600" height="900" loading="lazy"></article>
-      <article class="tile rise"><div class="copy"><span class="label">Cover frame</span><h3>The song, traced.</h3><p>A line runs round the cover as the song plays, with simple buttons below.</p></div><img src="shots/player_cover_frame.jpg" alt="The cover with a progress line around its edge and play controls below" width="1600" height="900" loading="lazy"></article>
-      <article class="tile rise"><div class="copy"><span class="label">Vinyl</span><h3>On the turntable.</h3><p>Your song as a record turning under the arm.</p></div><img src="shots/player_vinyl.jpg" alt="A spinning record and tone arm beside the song name" width="1600" height="900" loading="lazy"></article>
-      <article class="tile full rise"><div class="copy"><span class="label">Party</span><h3>Lights that dance.</h3><p>Bars round every edge of the screen, rising and falling with the beat in the cover's colours.</p></div><img src="shots/player_party.jpg" alt="Party mode: big lyrics with light bars round every edge of the screen" width="1600" height="900" loading="lazy"></article>
+    <div class="wide rise">
+      <div class="tabs" role="tablist" aria-label="Music player looks">
+        <button class="tab" role="tab" id="t-m-centred" aria-controls="p-m-centred" aria-selected="true">Centred</button>
+        <button class="tab" role="tab" id="t-m-side" aria-controls="p-m-side" aria-selected="false" tabindex="-1">Side by side</button>
+        <button class="tab" role="tab" id="t-m-stage" aria-controls="p-m-stage" aria-selected="false" tabindex="-1">Stage</button>
+        <button class="tab" role="tab" id="t-m-dock" aria-controls="p-m-dock" aria-selected="false" tabindex="-1">Dock</button>
+        <button class="tab" role="tab" id="t-m-frame" aria-controls="p-m-frame" aria-selected="false" tabindex="-1">Cover frame</button>
+        <button class="tab" role="tab" id="t-m-vinyl" aria-controls="p-m-vinyl" aria-selected="false" tabindex="-1">Vinyl</button>
+        <button class="tab" role="tab" id="t-m-party" aria-controls="p-m-party" aria-selected="false" tabindex="-1">Party</button>
+      </div>
+      <figure class="panel" role="tabpanel" id="p-m-centred" aria-labelledby="t-m-centred"><img src="shots/player_centred.jpg" alt="The player with the cover, song name, lyrics and controls down the middle" width="1600" height="900" loading="lazy"><figcaption><strong>Centred.</strong> The cover, the words and the controls down the middle.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-m-side" aria-labelledby="t-m-side" hidden><img src="shots/player_side.jpg" alt="The player with the cover and controls on the left and large lyrics on the right" width="1600" height="900" loading="lazy"><figcaption><strong>Side by side.</strong> The cover and controls on the left, big words on the right.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-m-stage" aria-labelledby="t-m-stage" hidden><img src="shots/player_stage.jpg" alt="The player with large lyrics filling the screen and a small cover at the top" width="1600" height="900" loading="lazy"><figcaption><strong>Stage.</strong> The words fill the screen, with a small cover at the top.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-m-dock" aria-labelledby="t-m-dock" hidden><img src="shots/player_dock.jpg" alt="Lyrics above a dock coloured from the album art" width="1600" height="900" loading="lazy"><figcaption><strong>Dock.</strong> The controls rest in a bar that takes on the cover's colours.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-m-frame" aria-labelledby="t-m-frame" hidden><img src="shots/player_cover_frame.jpg" alt="The cover with a progress line around its edge and play controls below" width="1600" height="900" loading="lazy"><figcaption><strong>Cover frame.</strong> A line runs round the cover as the song plays. One of five styles of controls.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-m-vinyl" aria-labelledby="t-m-vinyl" hidden><img src="shots/player_vinyl.jpg" alt="A spinning record and tone arm beside the song name" width="1600" height="900" loading="lazy"><figcaption><strong>Vinyl.</strong> Your song as a record, turning under the arm.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-m-party" aria-labelledby="t-m-party" hidden><img src="shots/player_party.jpg" alt="Party mode: big lyrics with light bars round every edge of the screen" width="1600" height="900" loading="lazy"><figcaption><strong>Party.</strong> Bars round every edge, rising and falling with the beat.</figcaption></figure>
     </div>
   </section>
 
@@ -407,21 +425,22 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Your photos</span>
       <h2>Your photos, straight from your phone.</h2>
-      <p>Scan the code on the TV, pick photos on your phone and they're on the screen, as one photo, two or three. No app, no account, and nothing goes through the internet.</p>
+      <p>Scan the code in Settings → Your photos and pick your favourites, up to 100. No app, no account, and nothing goes through the internet.</p>
     </div>
     <div class="bento lead wide">
-      <article class="tile rise"><div class="copy"><span class="label">On the TV</span><h3>Scan the code.</h3><p>Settings → Your photos shows a QR code and every photo you've sent. Keep up to 100 and remove any with the remote.</p></div><img src="shots/photos_tv.jpg" alt="The Your photos screen on the TV: a QR code to scan and three photos sent from a phone" width="1600" height="900" loading="lazy"></article>
-      <article class="tile rise"><div class="copy"><span class="label">On your phone</span><h3>Pick, and they're sent.</h3><p>A page from the TV opens on your phone. Choose photos and each one shows "On the TV" as it arrives.</p></div><div class="phones one"><img src="shots/phone_upload.jpg" alt="Phone: Send photos to your TV, with three photos each marked On the TV" width="684" height="1334" loading="lazy"></div></article>
-    </div>
-    <div class="looks-head head wrap rise">
-      <span class="label">On Home</span>
-      <h3>One photo, two or three.</h3>
-      <p>Tall photos get a look made for each layout, in Settings → Appearance → Portrait photos. Pick which of your photos go where; the rest join the wallpapers through the day.</p>
-    </div>
-    <div class="trio wide">
-      <article class="tile rise"><div class="copy"><span class="label">Single</span><h3>Whole, full height.</h3><p>Your photo as it is, fading into a soft glow of itself.</p></div><img src="shots/photos_single.jpg" alt="Home on the Stage layout with one tall photo, a singer on stage, full height on the right fading into a soft glow" width="1600" height="900" loading="lazy"></article>
-      <article class="tile rise"><div class="copy"><span class="label">Diptych</span><h3>Two, side by side.</h3><p>Yours bright, the other dimmed under your name.</p></div><img src="shots/photos_diptych.jpg" alt="Home on the Showcase layout with two tall photos side by side, the left one dimmed under the name" width="1600" height="900" loading="lazy"></article>
-      <article class="tile rise"><div class="copy"><span class="label">Triptych</span><h3>Three tall panels.</h3><p>Blended into each other, the clock and cards kept easy to read.</p></div><img src="shots/photos_triptych.jpg" alt="Home on the Sidebar layout with three tall photos as panels behind the clock and app cards" width="1600" height="900" loading="lazy"></article>
+      <article class="tile viewer rise">
+      <div class="tabs" role="tablist" aria-label="Your photos on the TV">
+        <button class="tab" role="tab" id="t-ph-single" aria-controls="p-ph-single" aria-selected="true">Single</button>
+        <button class="tab" role="tab" id="t-ph-diptych" aria-controls="p-ph-diptych" aria-selected="false" tabindex="-1">Diptych</button>
+        <button class="tab" role="tab" id="t-ph-triptych" aria-controls="p-ph-triptych" aria-selected="false" tabindex="-1">Triptych</button>
+        <button class="tab" role="tab" id="t-ph-scan" aria-controls="p-ph-scan" aria-selected="false" tabindex="-1">Scan</button>
+      </div>
+      <figure class="panel" role="tabpanel" id="p-ph-single" aria-labelledby="t-ph-single"><img src="shots/photos_single.jpg" alt="Home on the Stage layout with one tall photo, a singer on stage, full height on the right fading into a soft glow" width="1600" height="900" loading="lazy"><figcaption><strong>Single.</strong> Your photo whole, fading into a soft glow of itself.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-ph-diptych" aria-labelledby="t-ph-diptych" hidden><img src="shots/photos_diptych.jpg" alt="Home on the Showcase layout with two tall photos side by side, the left one dimmed under the name" width="1600" height="900" loading="lazy"><figcaption><strong>Diptych.</strong> Two side by side: yours bright, the other dimmed under your name.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-ph-triptych" aria-labelledby="t-ph-triptych" hidden><img src="shots/photos_triptych.jpg" alt="Home on the Sidebar layout with three tall photos as panels behind the clock and app cards" width="1600" height="900" loading="lazy"><figcaption><strong>Triptych.</strong> Three tall panels, blended into each other.</figcaption></figure>
+      <figure class="panel" role="tabpanel" id="p-ph-scan" aria-labelledby="t-ph-scan" hidden><img src="shots/photos_tv.jpg" alt="The Your photos screen on the TV: a QR code to scan and three photos sent from a phone" width="1600" height="900" loading="lazy"><figcaption><strong>Scan.</strong> The code to scan and every photo you've sent. Remove any with the remote.</figcaption></figure>
+      </article>
+      <article class="tile rise"><div class="copy"><span class="label">On your phone</span><h3>Pick, and they're sent.</h3><p>Each photo shows "On the TV" as it arrives. Choose which ones go where; the rest join the wallpapers.</p></div><div class="phones one"><img src="shots/phone_upload.jpg" alt="Phone: Send photos to your TV, with three photos each marked On the TV" width="684" height="1334" loading="lazy"></div></article>
     </div>
   </section>
 
@@ -548,17 +567,21 @@ footer a { color: var(--secondary); }
   <section id="feedback">
     <div class="head wrap rise">
       <span class="label">Feedback</span>
-      <h2>Found a bug? Tell me.</h2>
-      <p>Every TV is a little different, so your report really helps. Ideas are just as welcome.</p>
+      <h2>Tell me what you think.</h2>
+      <p>Every TV is a little different, so your report really helps. Ideas and kind words are just as welcome.</p>
     </div>
     <div class="bento wrap">
       <article class="tile rise"><div class="copy"><span class="label">Something's wrong</span><h3>Report a bug.</h3><p>The form asks for what I need to find it:</p>
         <ul class="ticks"><li>What happened, and what you expected</li><li>The steps that make it happen again</li><li>Your TV's make, model and Android version</li><li>The app version, in Settings → About Personal TV Home</li></ul>
-        <div class="actions"><a class="cta" href="https://github.com/SmithNathaniel/PersonalTVHome/issues/new?title=Bug%3A%20&amp;body=%2A%2AWhat%20happened%3F%2A%2A%0A%0A%0A%2A%2AWhat%20did%20you%20expect%20instead%3F%2A%2A%0A%0A%0A%2A%2AHow%20can%20I%20make%20it%20happen%20again%3F%2A%2A%0A1.%20%0A%0A%2A%2AYour%20TV%2A%2A%20%28make%20and%20model%29%3A%0A%2A%2AAndroid%20version%2A%2A%20%28Settings%20%E2%86%92%20About%29%3A%0A%2A%2AApp%20version%2A%2A%20%28Settings%20%E2%86%92%20About%20Personal%20TV%20Home%29%3A%0A%0AThis%20page%20is%20public%3A%20please%20leave%20out%20names%2C%20addresses%2C%20passwords%20and%20Wi-Fi%20details%2C%20and%20check%20your%20photos%20for%20them%20too.%0A" target="_blank" rel="noopener">Report a bug</a></div></div></article>
-      <article class="tile rise"><div class="copy"><span class="label">Something's missing</span><h3>Suggest an idea.</h3><p>Tell me what you'd like it to do and when you'd use it. You can also see what others have reported or asked for, and add your voice to theirs.</p>
-        <div class="actions"><a class="cta" href="https://github.com/SmithNathaniel/PersonalTVHome/issues/new?title=Idea%3A%20&amp;body=%2A%2AWhat%20would%20you%20like%20the%20app%20to%20do%3F%2A%2A%0A%0A%0A%2A%2AWhen%20would%20you%20use%20it%3F%2A%2A%0A%0A" target="_blank" rel="noopener">Suggest an idea</a><a class="more" href="https://github.com/SmithNathaniel/PersonalTVHome/issues" target="_blank" rel="noopener">See all reports</a></div></div></article>
+        <div class="actions"><a class="cta" href="https://form.jotform.com/263534697497577?wouldYou17=A%20bug" target="_blank" rel="noopener">Report a bug</a><a class="more" href="https://github.com/SmithNathaniel/PersonalTVHome/issues/new?title=Bug%3A%20&amp;body=%2A%2AWhat%20happened%3F%2A%2A%0A%0A%0A%2A%2AWhat%20did%20you%20expect%20instead%3F%2A%2A%0A%0A%0A%2A%2AHow%20can%20I%20make%20it%20happen%20again%3F%2A%2A%0A1.%20%0A%0A%2A%2AYour%20TV%2A%2A%20%28make%20and%20model%29%3A%0A%2A%2AAndroid%20version%2A%2A%20%28Settings%20%E2%86%92%20About%29%3A%0A%2A%2AApp%20version%2A%2A%20%28Settings%20%E2%86%92%20About%20Personal%20TV%20Home%29%3A%0A%0AThis%20page%20is%20public%3A%20please%20leave%20out%20names%2C%20addresses%2C%20passwords%20and%20Wi-Fi%20details%2C%20and%20check%20your%20photos%20for%20them%20too.%0A" target="_blank" rel="noopener">Use GitHub instead</a></div>
+</div></article>
+      <article class="tile rise"><div class="copy"><span class="label">Something's missing</span><h3>Suggest an idea.</h3><p>Tell me what you'd like it to do and when you'd use it.</p>
+        <div class="actions"><a class="cta" href="https://form.jotform.com/263534697497577?wouldYou17=An%20idea" target="_blank" rel="noopener">Suggest an idea</a><a class="more" href="https://github.com/SmithNathaniel/PersonalTVHome/issues/new?title=Idea%3A%20&amp;body=%2A%2AWhat%20would%20you%20like%20the%20app%20to%20do%3F%2A%2A%0A%0A%0A%2A%2AWhen%20would%20you%20use%20it%3F%2A%2A%0A%0A" target="_blank" rel="noopener">Use GitHub instead</a></div>
+</div></article>
+      <article class="tile rise"><div class="copy"><span class="label">Something's good</span><h3>Say something kind.</h3><p>A compliment or a message of support is always welcome. Tell me what you enjoy most.</p>
+        <div class="actions"><a class="cta" href="https://form.jotform.com/263534697497577?wouldYou17=A%20compliment%20or%20message%20of%20support" target="_blank" rel="noopener">Send a message</a></div></div></article>
     </div>
-    <p class="note wrap">Reports open on GitHub from your phone or computer, and need a free GitHub account. They are public, so leave out personal details such as addresses and passwords, and check your photos for them too.</p>
+    <p class="note wrap">No account needed: the form opens on your phone or computer, and your message comes to me privately through Jotform. If you have a GitHub account you can report there instead, where <a href="https://github.com/SmithNathaniel/PersonalTVHome/issues" target="_blank" rel="noopener">reports are public</a>. Either way, leave out passwords and addresses.</p>
   </section>
 
   <section id="about">
@@ -620,9 +643,9 @@ footer a { color: var(--secondary); }
   });
 })();
 
-// Layout tabs: ◀ ▶ on the remote (or arrow keys) move between them, and the picture follows.
-(function () {
-  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+// Tabs (layouts, music, photos): ◀ ▶ on the remote (or arrow keys) move between them, and the picture follows.
+[].forEach.call(document.querySelectorAll('.tabs'), function (group) {
+  var tabs = [].slice.call(group.querySelectorAll('.tab'));
   function pick(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -641,7 +664,7 @@ footer a { color: var(--secondary); }
       pick(tabs[(i + d + tabs.length) % tabs.length], true);
     });
   });
-})();
+});
 
 // Sections rise gently into view; with no IntersectionObserver (some TV browsers) everything just shows.
 (function () {
