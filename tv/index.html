@@ -383,7 +383,7 @@ footer a { color: var(--secondary); }
           </a>
           <a class="more" href="#install">How to install</a>
         </div>
-        <p class="facts"><span>Free</span><span><a class="whatsnew" href="releases/">Version 1.4.1 · What's new</a></span><span>15.3 MB</span><span>Android TV 8.0+</span></p>
+        <p class="facts"><span>Free</span><span><a class="whatsnew" href="releases/">Version 1.4.2 · What's new</a></span><span>15.7 MB</span><span>Android TV 8.0+</span></p>
       </div>
       <div class="tv rise"><img src="shots/home_showcase.jpg" alt="Personal TV Home on a TV: a good-evening greeting, the date, weather, now playing and a row of apps over a night-time street photo" width="1600" height="900"></div>
     </div>
@@ -392,7 +392,7 @@ footer a { color: var(--secondary); }
   <div class="address wrap rise">
     <span class="label">On your TV</span>
     <p>Open any web browser, or the Downloader app, and type</p>
-    <span class="url">smithnathaniel<wbr>.github.io<wbr>/tv/app.apk</span>
+    <span class="url">smithnathaniel<wbr>.github.io<wbr>/tv/tv.apk</span>
   </div>
 
   <section id="layouts">
@@ -431,7 +431,7 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Music</span>
       <h2>Music that fills the screen.</h2>
-      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen. Where a song has word timing, each word lights up as it's sung.</p>
+      <p>Whatever Spotify, SoundCloud or YouTube Music is playing, shown full screen. Where a song has word timing, each word lights up as it's sung. Part of the <a href="#full">full version</a>.</p>
     </div>
     <div class="wide rise">
       <div class="tabs" role="tablist" aria-label="Music player looks">
@@ -457,7 +457,7 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">YouTube party</span>
       <h2>Turn a mix into a party.</h2>
-      <p>Play a long mix on YouTube and the screen joins in, in one of four styles. Watch adds a single beat line and leaves the picture alone, Glow lets colour breathe at the corners, and Listen and Party go further.</p>
+      <p>Play a long mix on YouTube and the screen joins in, in one of four styles. Watch adds a single beat line and leaves the picture alone, Glow lets colour breathe at the corners, and Listen and Party go further. Listen, and song names, are part of the <a href="#full">full version</a>.</p>
     </div>
     <div class="bento wide">
       <article class="tile rise"><div class="copy"><span class="label">Listen</span><h3>For a long mix.</h3><p>The video dims behind a big title, the clock and bars that follow the music.</p></div><img src="shots/youtube_listen.jpg" alt="YouTube Listen: the mix's title, channel and progress large over a dimmed video, with bars along the bottom" width="1600" height="900" loading="lazy"></article>
@@ -591,12 +591,23 @@ footer a { color: var(--secondary); }
       <article class="tile rise"><div class="copy"><span class="label">From your phone</span><h3>Send it to the TV.</h3>
         <ol><li>Download it here on your Android phone.</li><li>Get <b>Send files to TV</b> from the Play Store on your phone and your TV.</li><li>Choose Receive on the TV and Send on the phone, then pick the file.</li><li>Open it on the TV. If it won't open there, use a file manager app.</li></ol></div></article>
       <article class="tile rise"><div class="copy"><span class="label">On the TV</span><h3>Use Downloader.</h3>
-        <ol><li>Get the free <b>Downloader</b> app from the Play Store on your TV.</li><li>Type <b>smithnathaniel<wbr>.github.io<wbr>/tv/app.apk</b> and press Go.</li><li>It opens the file for you.</li></ol></div></article>
+        <ol><li>Get the free <b>Downloader</b> app from the Play Store on your TV.</li><li>Type <b>smithnathaniel<wbr>.github.io<wbr>/tv/tv.apk</b> and press Go.</li><li>It opens the file for you.</li></ol></div></article>
     </div>
     <h3 class="then wrap rise">Then, whichever way you chose</h3>
     <ol class="steps wrap">
       <li class="rise"><h3>Install</h3><p>The first time, the TV asks if the app you used may install other apps. Allow it, go back and choose <b>Install</b>.</p></li>
       <li class="rise"><h3>Make it home</h3><p>Open Personal TV Home, then <b>Settings → Home screen</b>. It walks you through the way that works on your TV.</p></li>
+    </ol>
+    <div class="head wrap rise" id="full" style="margin-top: clamp(2.5rem, 6vw, 5rem)">
+      <span class="label">Two versions, both free</span>
+      <h2>Want your music on Home?</h2>
+      <p>The Download button gives you the website version. The full version adds what's playing in Spotify and other apps, the full-screen player, lyrics, YouTube Listen, lights that follow pause and play, our own volume bar and the Home button backup.</p>
+      <p>Those need two Android permissions, and in some countries Google Play Protect blocks web downloads that ask for them. So the full version is for installing from a computer.</p>
+    </div>
+    <ol class="steps wrap" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr))">
+      <li class="rise"><h3>Get it on a computer</h3><p>Download the <a href="https://github.com/SmithNathaniel/smithnathaniel.github.io/releases/latest/download/personal-tv-home-full.apk" download>full version</a> and Google's free <a href="https://developer.android.com/tools/releases/platform-tools">Platform Tools</a>.</p></li>
+      <li class="rise"><h3>Open the TV to it</h3><p>On the TV: <b>Settings → Device Preferences → About</b>, press Build seven times, then turn on Network debugging in Developer options.</p></li>
+      <li class="rise"><h3>Install</h3><p>On the computer, run <code>adb connect</code> with your TV's address, choose Allow on the TV, then <code>adb install -r personal-tv-home-full.apk</code>. It goes over the website version and keeps your settings. Turn Network debugging off again when you're done.</p></li>
     </ol>
   </section>
 
@@ -604,15 +615,16 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise"><span class="label">Help</span><h2>Questions.</h2></div>
     <div class="faq wrap">
       <details><summary>Will it work on my TV?</summary><div class="answer"><p>Yes, if it runs Android TV or Google TV 8.0 or later. That covers Android smart TVs and the streaming sticks and TV boxes that plug into any TV's HDMI port, such as a Google TV streamer, a Chromecast with Google TV or an Android TV box. Not on Samsung, LG, Roku or Apple TV, which run their own systems.</p></div></details>
+      <details><summary>The TV says "App blocked to protect your device"</summary><div class="answer"><p>That's Google Play Protect. In some countries it blocks web downloads that ask to see notifications or use accessibility, which the full version does. Install the website version instead: use the Download button here, or type <b>smithnathaniel.github.io/tv/tv.apk</b> into Downloader. Please leave Play Protect on.</p></div></details>
       <details><summary>Home doesn't let me choose it</summary><div class="answer"><p>Many Android TVs, and Google TV, have no setting for the home screen. Open Personal TV Home and go to Settings → Home screen: it tries the TV's own choice first, and on TVs that won't change it can set itself up over network debugging, with no computer needed. You can give the TV its old home screen back from the same page.</p></div></details>
       <details><summary>How do phones join Charades, or send photos and videos?</summary><div class="answer"><p>The TV shows a QR code. A phone on the same Wi-Fi scans it and opens a page served by the TV itself: no app to install and nothing sent over the internet. Each code is new and stops working when you close the screen.</p></div></details>
-      <details><summary>Music doesn't show on Home</summary><div class="answer"><p>Choose Allow on the Now Playing card. The app shows what works on your TV: its own setting, or network debugging where the TV has no setting for it, which is common on Android 8 to 11. Android 8.1 to 10 block it on TVs with little memory.</p></div></details>
+      <details><summary>Music doesn't show on Home</summary><div class="answer"><p>It needs the <a href="#full">full version</a>. There, choose Allow on the Now Playing card. The app shows what works on your TV: its own setting, or network debugging where the TV has no setting for it, which is common on Android 8 to 11. Android 8.1 to 10 block it on TVs with little memory.</p></div></details>
       <details><summary>A video from my phone stops or won't play</summary><div class="answer"><p>Keep the page open and your phone's screen on while it plays: a locked phone stops sending. Big videos need good Wi-Fi, and the TV says so when yours is too slow for one. On iPhone, the page shows how to send a video without converting it first.</p></div></details>
       <details><summary>How do I update?</summary><div class="answer"><p>Download it again, any of the ways above. It installs over the old one and keeps your settings. From 1.4 on, Home tells you when there's a new version.</p></div></details>
       <details><summary>Why does Heads-up open a secure page?</summary><div class="answer"><p>Phone browsers only share the motion sensor with secure (https) pages. For Heads-up, the TV fetches a free certificate from local-ip.sh and serves the game at an address like <code>192-168-0-24.local-ip.sh</code>, which points back to the TV on your own Wi-Fi. The game still runs between your phone and your TV. If the secure page can't open, the game carries on with Correct and Pass buttons.</p></div></details>
       <details><summary>Which smart lights work?</summary><div class="answer"><p>Lights and plugs in Smart Life (Tuya), connected with your own Tuya cloud keys, and anything in Home Assistant, connected with its https address and a long-lived access token. You can use either or both: their lights appear together, and movie night dims them all.</p></div></details>
       <details><summary>What does it know about me?</summary><div class="answer"><p>Only what you tell it, and it keeps that on the TV: your name, your settings, the photos you send it and, if you use it, your smart home login, stored encrypted. There's no account and nothing is tracked.</p></div></details>
-      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>b34deefad6e5515a9eb219c454f63a7b3863ba8e0623f032f907512cf1d3c974</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
+      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>a21e828ebae2601fb456a43eb6ec311139c4ab1ad1b3800809f2176a71a0a4da</code>, and the full version's is <code>60608456ee5935e07c34204eb24718fb2b9257466f8dea54fb3d6af7859a9dd3</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
     </div>
   </section>
 
@@ -673,7 +685,7 @@ footer a { color: var(--secondary); }
 
 <footer>
   <div class="wrap">
-    <span>Personal TV Home · Updated 21 December 2026 · <a href="releases/">Release notes</a> · <a href="#feedback">Report a bug</a></span>
+    <span>Personal TV Home · Updated 22 December 2026 · <a href="releases/">Release notes</a> · <a href="#feedback">Report a bug</a></span>
     <span>Wallpaper photographs from Unsplash, credited in the app · <a href="https://github.com/SmithNathaniel/PersonalTVHome">Source</a></span>
   </div>
 </footer>
