@@ -389,7 +389,7 @@ footer a { color: var(--secondary); }
           </a>
           <a class="more" href="#install">How to install</a>
         </div>
-        <p class="facts"><span>Free</span><span><a class="whatsnew" href="releases/">Version 1.4.2 · What's new</a></span><span>15.7 MB</span><span>Android TV 8.0+</span></p>
+        <p class="facts"><span>Free</span><span><a class="whatsnew" href="releases/">Version 1.4.3 · What's new</a></span><span>15.7 MB</span><span>Android TV 8.0+</span></p>
       </div>
       <div class="tv rise"><img src="shots/home_showcase.jpg" alt="Personal TV Home on a TV: a good-evening greeting, the date, weather, now playing and a row of apps over a night-time street photo" width="1600" height="900"></div>
     </div>
@@ -624,7 +624,7 @@ footer a { color: var(--secondary); }
 1. Check that adb is on this computer. If it isn't, help me get Google's Platform Tools from developer.android.com.
 2. Ask me for my TV's IP address, then run adb connect. I'll choose Allow on the TV myself.
 3. Download https://github.com/SmithNathaniel/smithnathaniel.github.io/releases/latest/download/personal-tv-home-full.apk
-4. Check that its SHA-256 is 60608456ee5935e07c34204eb24718fb2b9257466f8dea54fb3d6af7859a9dd3. If it isn't, stop and tell me.
+4. Check that its SHA-256 is 864c897ec042b753fe4c5fa848108caa8c8de12cf917a9cec7fae2a0964149a4. If it isn't, stop and tell me.
 5. Install it with adb install -r, so any settings I have are kept.
 6. Tell me how to open it and set it up in Settings → Home screen.
 
@@ -647,7 +647,7 @@ Show me each command before you run it, and don't change or remove anything else
       <details><summary>Why does Heads-up open a secure page?</summary><div class="answer"><p>Phone browsers only share the motion sensor with secure (https) pages. For Heads-up, the TV fetches a free certificate from local-ip.sh and serves the game at an address like <code>192-168-0-24.local-ip.sh</code>, which points back to the TV on your own Wi-Fi. The game still runs between your phone and your TV. If the secure page can't open, the game carries on with Correct and Pass buttons.</p></div></details>
       <details><summary>Which smart lights work?</summary><div class="answer"><p>Lights and plugs in Smart Life (Tuya), connected with your own Tuya cloud keys, and anything in Home Assistant, connected with its https address and a long-lived access token. You can use either or both: their lights appear together, and movie night dims them all.</p></div></details>
       <details><summary>What does it know about me?</summary><div class="answer"><p>Only what you tell it, and it keeps that on the TV: your name, your settings, the photos you send it and, if you use it, your smart home login, stored encrypted. There's no account and nothing is tracked.</p></div></details>
-      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>a21e828ebae2601fb456a43eb6ec311139c4ab1ad1b3800809f2176a71a0a4da</code>, and the full version's is <code>60608456ee5935e07c34204eb24718fb2b9257466f8dea54fb3d6af7859a9dd3</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
+      <details><summary>How can I check the file?</summary><div class="answer"><p>Its SHA-256 fingerprint is <code>0dee57e8ff89bbca725c7a66853ba04283c546185b6e6b25c05ecc90a2ed136a</code>, and the full version's is <code>864c897ec042b753fe4c5fa848108caa8c8de12cf917a9cec7fae2a0964149a4</code>.</p><p>The source is on <a href="https://github.com/SmithNathaniel/PersonalTVHome">GitHub</a>.</p></div></details>
     </div>
   </section>
 
