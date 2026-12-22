@@ -307,7 +307,15 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 .aside .one { white-space: nowrap; }
 .aside.first { margin: 0 auto 1.4rem; }
 .how { text-align: center; font-size: 1.45rem; letter-spacing: -0.022em; margin: 2.8rem 0 1.1rem; }
-.phone-only, .ver .next { display: none; }
+.phone-only { display: none; }
+/* The picked version says what comes next; choosing it goes there. The other one says it can be picked instead. */
+.ver .next { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--hairline-strong); font-weight: 600; }
+.ver [id^="d-"] { padding-bottom: 1rem; }
+.ver .next svg { width: 1.2rem; height: 1.2rem; }
+.ver .go, .ver .next svg { display: none; }
+.ver[aria-selected="true"] .next { color: var(--gold); }
+.ver[aria-selected="true"] .go, .ver[aria-selected="true"] .next svg { display: block; }
+.ver[aria-selected="true"] .or { display: none; }
 /* The ways to install: nothing is open until one is picked. */
 .ways.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .way { padding: 1rem 1.2rem; border-radius: 18px; }
@@ -348,9 +356,8 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
   .pick, .ways.three { grid-template-columns: 1fr; gap: 0.8rem; }
   .ways, .ways.three { gap: 0.6rem; }
   .phone-only { display: inline; }
-  /* The picked version says what comes next; tapping it goes there. */
-  .ver[aria-selected="true"] .next { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--hairline-strong); color: var(--gold); font-weight: 600; }
-  .ver .next svg { width: 1.2rem; height: 1.2rem; }
+  .ver[aria-selected="false"] .next { display: none; }
+  .ver[aria-selected="false"] [id^="d-"] { padding-bottom: 0; }
   .ver { padding: 1.1rem 1.2rem; }
   .how { margin-top: 2.2rem; }
   .flow { padding: 1.4rem 1.1rem; }
@@ -650,13 +657,13 @@ footer a { color: var(--secondary); }
           <span class="top"><span class="name" id="n-web">Website version</span><span class="dot"></span></span>
           <span id="d-web"><span class="sum">Installs right on the TV. No computer needed.</span>
           <span class="has">Home layouts and wallpapers</span><span class="has">Your photos and videos</span><span class="has">Charades and smart home</span></span>
-          <span class="next" aria-hidden="true">Next: choose how <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+          <span class="next" aria-hidden="true"><span class="go">Next: choose how</span><span class="or">Choose this one</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
         </button>
         <button class="ver" role="tab" id="t-v-full" aria-controls="v-full" aria-selected="false" aria-labelledby="n-full" aria-describedby="d-full" tabindex="-1">
           <span class="top"><span class="name" id="n-full">Full version</span><span class="dot"></span></span>
           <span id="d-full"><span class="sum">Everything, plus your music. Needs a computer to install.</span>
           <span class="has">What's playing, with lyrics</span><span class="has">YouTube Listen</span><span class="has">Lights that follow pause and play</span></span>
-          <span class="next" aria-hidden="true">Next: choose how <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+          <span class="next" aria-hidden="true"><span class="go">Next: choose how</span><span class="or">Choose this one</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
         </button>
       </div>
       <p class="aside">Not sure? Start with the website version. You can add the full one later.</p>
@@ -904,11 +911,15 @@ document.getElementById('free').addEventListener('click', function () { location
   });
 });
 
-// On a phone the next part is below the screen, so a tap on a version or a way moves down to it.
-// Only real taps: arrow keys and links to #full stay where they are.
+// The next part is often below the screen, so choosing a version or a way moves down to it. On a phone a way moves on
+// to its steps; wider screens fit the ways and the steps together, so they stop at the ways.
+// Only real clicks and taps: arrow keys and links to #full stay where they are.
 [].forEach.call(document.querySelectorAll('.ver'), function (b) {
   b.addEventListener('click', function (e) {
-    if (e.isTrusted && matchMedia('(max-width: 640px)').matches) document.getElementById(b.getAttribute('aria-controls')).scrollIntoView();
+    if (!e.isTrusted) return;
+    var next = document.getElementById(b.getAttribute('aria-controls'));
+    if (b.classList.contains('way') && !matchMedia('(max-width: 640px)').matches) next = next.parentNode;
+    next.scrollIntoView();
   });
 });
 
