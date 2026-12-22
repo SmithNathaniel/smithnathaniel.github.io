@@ -287,28 +287,81 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 .season .label { color: var(--warm); }
 .season h2 .warm { background: linear-gradient(90deg, var(--warm-from), var(--warm-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* Install: three ways to get the file, then the two steps they share. */
-.ways { display: grid; gap: 1.2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.2rem; }
-@media (max-width: 980px) { .ways { grid-template-columns: 1fr; } }
-.ways h3 { font-size: 1.3rem; }
-.then { text-align: center; font-size: 1.3rem; letter-spacing: -0.02em; margin-block: 3rem 1.6rem; }
-.ways ol { list-style: none; counter-reset: way; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.7rem; color: var(--secondary); }
-.ways li { counter-increment: way; position: relative; padding-left: 1.7rem; }
-.ways li::before { content: counter(way); position: absolute; left: 0; color: var(--gold); font-weight: 600; }
-.ways b { color: var(--text); font-weight: 600; }
-.steps { list-style: none; padding: 0; margin-block: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); counter-reset: step; }
-@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
-.steps li { counter-increment: step; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--hairline); border-radius: 22px; padding: 1.7rem; }
-.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--accent-line); color: var(--gold); font-weight: 600; margin-bottom: 1.3rem; }
-.steps h3 { font-size: 1.15rem; letter-spacing: -0.015em; }
-.steps p { color: var(--secondary); margin-top: 0.4rem; }
-.steps b { color: var(--text); font-weight: 600; }
-.ask { margin-top: 1.2rem; }
-.ask pre { margin-top: 1.2rem; padding: 1.2rem 1.3rem; border-radius: 16px; border: 1px solid var(--hairline-strong); background: transparent; color: var(--text); font: 0.88rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.copy-ask { appearance: none; margin-top: 1.1rem; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 99px; border: 1px solid var(--accent-line); background: transparent; color: var(--gold); font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
-.copy-ask:hover { background: var(--surface-2); }
-.ask .copy p { max-width: 68ch; }
-.ask .small { font-size: 0.9rem; }
+/* Install: pick a version, pick a way, then one list of steps with the buttons inside it. */
+.setup { max-width: 60rem; }
+.pick { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); scroll-margin-top: 1.5rem; }
+.ver { appearance: none; display: flex; flex-direction: column; text-align: left; font: inherit; letter-spacing: inherit; color: var(--secondary); background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--hairline-strong); border-radius: 22px; padding: 1.4rem 1.5rem; cursor: pointer; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.ver:hover { border-color: var(--accent-line); }
+.ver[aria-selected="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.ver:focus { outline: 3px solid var(--gold); outline-offset: 4px; }
+.ver .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.ver .name { font-family: var(--display-font); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.022em; color: var(--text); }
+.ver .dot { flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 2px solid var(--tertiary); }
+.ver[aria-selected="true"] .dot { border: 0.4rem solid var(--gold); }
+.ver .sum { display: block; margin: 0.35rem 0 0.9rem; }
+.ver .has { display: block; position: relative; padding-left: 1.2rem; font-size: 0.95rem; }
+.ver .has + .has { margin-top: 0.3rem; }
+.ver .has::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.aside { color: var(--secondary); font-size: 0.95rem; text-align: center; max-width: 44rem; margin: 1.1rem auto 0; }
+.aside b { color: var(--text); font-weight: 600; }
+.aside .one { white-space: nowrap; }
+.aside.first { margin: 0 auto 1.4rem; }
+.how { text-align: center; font-size: 1.45rem; letter-spacing: -0.022em; margin: 2.8rem 0 1.1rem; }
+.phone-only, .ver .next { display: none; }
+/* The ways to install: nothing is open until one is picked. */
+.ways.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.way { padding: 1rem 1.2rem; border-radius: 18px; }
+.way .name { font-size: 1.1rem; letter-spacing: -0.015em; }
+.way .sum { margin: 0.15rem 0 0; font-size: 0.95rem; }
+.ways ~ [role="tabpanel"] { margin-top: 1rem; }
+.flow { list-style: none; counter-reset: flow; margin: 0; padding: 2rem 2.2rem; background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.flow li { counter-increment: flow; position: relative; padding: 0 0 1.7rem 3.6rem; }
+.flow li:last-child { padding-bottom: 0; }
+.flow li::before { content: counter(flow); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid var(--accent-line); color: var(--gold); font-weight: 600; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 1.15rem; top: 2.7rem; bottom: 0.4rem; width: 1px; background: var(--hairline-strong); }
+.flow h4 { font-family: var(--display-font); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; margin: 0; padding-top: 0.36rem; }
+.flow p { color: var(--secondary); margin-top: 0.35rem; max-width: 58ch; }
+.flow b { color: var(--text); font-weight: 600; }
+.flow .type { display: inline-block; color: var(--text); font-family: var(--display-font); font-weight: 600; font-size: clamp(1.15rem, 2.6vw, 1.6rem); letter-spacing: -0.015em; line-height: 1.3; margin-top: 0.7rem; padding: 0.6rem 1.1rem; border-radius: 14px; border: 1px solid var(--hairline-strong); }
+.flow .do { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin: 0.9rem 0 0.7rem; }
+.flow .cta { appearance: none; border: 0; font-family: inherit; font-size: 1rem; min-height: 2.75rem; padding: 0.6rem 1.35rem; cursor: pointer; }
+.cmd { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.8rem; padding: 0.4rem 0.4rem 0.4rem 1rem; border: 1px solid var(--hairline-strong); border-radius: 14px; }
+.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.setup code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; color: var(--text); }
+.cmd i { font-style: normal; color: var(--gold); }
+.cmd .copy-btn { appearance: none; flex: none; min-width: 5rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 10px; background: var(--accent-soft); color: var(--gold); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.cmd .copy-btn:hover { background: var(--btn-on); color: var(--btn-on-ink); }
+.addr { display: block; margin-top: 0.7rem; }
+.addr span { display: block; color: var(--secondary); }
+.addr input { width: min(100%, 17rem); min-height: 2.75rem; margin-top: 0.4rem; padding: 0 1rem; font: inherit; color: var(--text); background: transparent; border: 1px solid var(--tertiary); border-radius: 12px; }
+.addr input::placeholder { color: var(--tertiary); }
+.addr input:focus { outline: 3px solid var(--gold); outline-offset: 2px; }
+.peek summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; color: var(--gold); font-weight: 600; }
+.peek summary::-webkit-details-marker { display: none; }
+.peek summary::after { content: "+"; margin-left: 0.5rem; font-weight: 400; font-size: 1.3rem; line-height: 1; }
+.peek[open] summary::after { content: "–"; }
+.peek pre { margin: 0.3rem 0 0; padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--hairline-strong); color: var(--text); font: 0.85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.why { text-align: center; margin-top: 0.8rem; }
+.why p { color: var(--secondary); max-width: 40rem; margin: 0 auto; }
+.stuck a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: 1.2rem; }
+@media (max-width: 640px) {
+  .pick, .ways.three { grid-template-columns: 1fr; gap: 0.8rem; }
+  .ways, .ways.three { gap: 0.6rem; }
+  .phone-only { display: inline; }
+  /* The picked version says what comes next; tapping it goes there. */
+  .ver[aria-selected="true"] .next { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--hairline-strong); color: var(--gold); font-weight: 600; }
+  .ver .next svg { width: 1.2rem; height: 1.2rem; }
+  .ver { padding: 1.1rem 1.2rem; }
+  .how { margin-top: 2.2rem; }
+  .flow { padding: 1.4rem 1.1rem; }
+  .flow li { padding-left: 2.9rem; }
+  .flow li::before { width: 2rem; height: 2rem; }
+  .flow li:not(:last-child)::after { left: 1rem; top: 2.4rem; }
+  .flow h4 { padding-top: 0.2rem; }
+  .cmd { flex-direction: column; align-items: stretch; gap: 0.6rem; padding: 0.8rem 0.5rem 0.5rem; }
+  .cmd code { padding: 0 0.5rem; }
+  .stuck a { display: flex; justify-content: center; margin-left: 0; }
+}
 
 /* Questions. */
 .faq { max-width: 50rem; margin: 0 auto; border-top: 1px solid var(--hairline); }
@@ -589,37 +642,73 @@ footer a { color: var(--secondary); }
     <div class="head wrap rise">
       <span class="label">Install</span>
       <h2>Installed in two minutes.</h2>
-      <p>Get the file onto your TV whichever way suits you, then install it there.</p>
+      <p>Pick a version, pick a way, and the steps appear. Both are free.</p>
     </div>
-    <div class="ways wrap">
-      <article class="tile rise"><div class="copy"><span class="label">On the TV</span><h3>Use a web browser.</h3>
-        <ol><li>Open any browser on your TV. If it has none, look for one in the Play Store, such as <b>TV Bro</b>.</li><li>Go to <b>smithnathaniel<wbr>.github.io<wbr>/tv</b> and choose Download.</li><li>Open the file when it's finished.</li></ol></div></article>
-      <article class="tile rise"><div class="copy"><span class="label">From your phone</span><h3>Send it to the TV.</h3>
-        <ol><li>Download it here on your Android phone.</li><li>Get <b>Send files to TV</b> from the Play Store on your phone and your TV.</li><li>Choose Receive on the TV and Send on the phone, then pick the file.</li><li>Open it on the TV. If it won't open there, use a file manager app.</li></ol></div></article>
-      <article class="tile rise"><div class="copy"><span class="label">On the TV</span><h3>Use Downloader.</h3>
-        <ol><li>Get the free <b>Downloader</b> app from the Play Store on your TV.</li><li>Type <b>smithnathaniel<wbr>.github.io<wbr>/tv/tv.apk</b> and press Go.</li><li>It opens the file for you.</li></ol></div></article>
-    </div>
-    <h3 class="then wrap rise">Then, whichever way you chose</h3>
-    <ol class="steps wrap">
-      <li class="rise"><h3>Install</h3><p>The first time, the TV asks if the app you used may install other apps. Allow it, go back and choose <b>Install</b>.</p></li>
-      <li class="rise"><h3>Make it home</h3><p>Open Personal TV Home, then <b>Settings → Home screen</b>. It walks you through the way that works on your TV.</p></li>
-    </ol>
-    <div class="head wrap rise" id="full" style="margin-top: clamp(2.5rem, 6vw, 5rem)">
-      <span class="label">Two versions, both free</span>
-      <h2>Want your music on Home?</h2>
-      <p>The Download button gives you the website version. The full version adds what's playing in Spotify and other apps, the full-screen player, lyrics, YouTube Listen, lights that follow pause and play, our own volume bar and the Home button backup.</p>
-      <p>Those need two Android permissions, and in some countries Google Play Protect blocks web downloads that ask for them. So the full version is for installing from a computer.</p>
-    </div>
-    <ol class="steps wrap" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr))">
-      <li class="rise"><h3>Get it on a computer</h3><p>Download the <a href="https://github.com/SmithNathaniel/smithnathaniel.github.io/releases/latest/download/personal-tv-home-full.apk" download>full version</a> and Google's free <a href="https://developer.android.com/tools/releases/platform-tools">Platform Tools</a>.</p></li>
-      <li class="rise"><h3>Open the TV to it</h3><p>On the TV: <b>Settings → Device Preferences → About</b>, press Build seven times, then turn on Network debugging in Developer options.</p></li>
-      <li class="rise"><h3>Install</h3><p>On the computer, run <code>adb connect</code> with your TV's address, choose Allow on the TV, then <code>adb install -r personal-tv-home-full.apk</code>. It goes over the website version and keeps your settings. Turn Network debugging off again when you're done.</p></li>
-    </ol>
-    <div class="ask wrap"><article class="tile rise"><div class="copy">
-      <span class="label">Or let an AI assistant do it</span>
-      <h3>Not used to commands? Ask Claude Code, Codex or another.</h3>
-      <p>Any AI assistant that can run commands on your computer can do these steps for you. The computer and the TV need to be on the same Wi-Fi. Turn on Network debugging first, as in step 2, then paste this:</p>
-      <pre id="ask-text">Please install Personal TV Home (full version) on my Android TV, over network debugging.
+    <div class="setup wrap">
+      <div class="pick" id="full" role="tablist" aria-label="Version">
+        <button class="ver" role="tab" id="t-v-web" aria-controls="v-web" aria-selected="true" aria-labelledby="n-web" aria-describedby="d-web">
+          <span class="top"><span class="name" id="n-web">Website version</span><span class="dot"></span></span>
+          <span id="d-web"><span class="sum">Installs right on the TV. No computer needed.</span>
+          <span class="has">Home layouts and wallpapers</span><span class="has">Your photos and videos</span><span class="has">Charades and smart home</span></span>
+          <span class="next" aria-hidden="true">Next: choose how <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+        </button>
+        <button class="ver" role="tab" id="t-v-full" aria-controls="v-full" aria-selected="false" aria-labelledby="n-full" aria-describedby="d-full" tabindex="-1">
+          <span class="top"><span class="name" id="n-full">Full version</span><span class="dot"></span></span>
+          <span id="d-full"><span class="sum">Everything, plus your music. Needs a computer to install.</span>
+          <span class="has">What's playing, with lyrics</span><span class="has">YouTube Listen</span><span class="has">Lights that follow pause and play</span></span>
+          <span class="next" aria-hidden="true">Next: choose how <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+        </button>
+      </div>
+      <p class="aside">Not sure? Start with the website version. You can add the full one later.</p>
+
+      <div role="tabpanel" id="v-web" aria-labelledby="t-v-web">
+        <h3 class="how">How will you get it on the TV?</h3>
+        <div class="pick ways three" role="tablist" aria-label="Ways to install the website version">
+          <button class="ver way" role="tab" id="t-i-browser" aria-controls="i-browser" aria-selected="false">
+            <span class="top"><span class="name">TV browser</span><span class="dot"></span></span><span class="sum">Download it on the TV</span>
+          </button>
+          <button class="ver way" role="tab" id="t-i-phone" aria-controls="i-phone" aria-selected="false" tabindex="-1">
+            <span class="top"><span class="name">Android phone</span><span class="dot"></span></span><span class="sum">Send it to the TV</span>
+          </button>
+          <button class="ver way" role="tab" id="t-i-down" aria-controls="i-down" aria-selected="false" tabindex="-1">
+            <span class="top"><span class="name">Downloader app</span><span class="dot"></span></span><span class="sum">Type one address</span>
+          </button>
+        </div>
+        <div role="tabpanel" id="i-browser" aria-labelledby="t-i-browser" hidden><ol class="flow">
+          <li><h4>Open a web browser on your TV</h4><p>Any will do. If your TV has none, get one from the Play Store, such as <b>TV Bro</b>.</p></li>
+          <li><h4>Go to this address</h4><p class="type">smithnathaniel<wbr>.github.io<wbr>/tv</p><p>Choose <b>Download</b>, and open the file when it's finished.</p></li>
+          <li><h4>Allow it, then install</h4><p>The first time, the TV asks if the app you used may install other apps. Allow it, go back and choose <b>Install</b>.</p></li>
+          <li><h4>Make it your home screen</h4><p>Open Personal TV Home, then <b>Settings → Home screen</b>. It walks you through the way that works on your TV.</p></li>
+        </ol></div>
+        <div role="tabpanel" id="i-phone" aria-labelledby="t-i-phone" hidden><ol class="flow">
+          <li><h4>Download it on your Android phone</h4><div class="do"><a class="cta" href="https://github.com/SmithNathaniel/smithnathaniel.github.io/releases/latest/download/personal-tv-home.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download</a></div></li>
+          <li><h4>Get Send files to TV</h4><p>Install <b>Send files to TV</b> from the Play Store on both your phone and your TV.</p></li>
+          <li><h4>Send the file</h4><p>Choose <b>Receive</b> on the TV and <b>Send</b> on the phone, then pick the file. Open it on the TV. If it won't open there, use a file manager app.</p></li>
+          <li><h4>Allow it, then install</h4><p>The first time, the TV asks if the app you used may install other apps. Allow it, go back and choose <b>Install</b>.</p></li>
+          <li><h4>Make it your home screen</h4><p>Open Personal TV Home, then <b>Settings → Home screen</b>. It walks you through the way that works on your TV.</p></li>
+        </ol></div>
+        <div role="tabpanel" id="i-down" aria-labelledby="t-i-down" hidden><ol class="flow">
+          <li><h4>Get Downloader on your TV</h4><p>It's a free app in the Play Store.</p></li>
+          <li><h4>Type this address and press Go</h4><p class="type">smithnathaniel<wbr>.github.io<wbr>/tv/tv.apk</p><p>It opens the file for you.</p></li>
+          <li><h4>Allow it, then install</h4><p>The first time, the TV asks if the app you used may install other apps. Allow it, go back and choose <b>Install</b>.</p></li>
+          <li><h4>Make it your home screen</h4><p>Open Personal TV Home, then <b>Settings → Home screen</b>. It walks you through the way that works on your TV.</p></li>
+        </ol></div>
+      </div>
+
+      <div role="tabpanel" id="v-full" aria-labelledby="t-v-full" hidden>
+        <h3 class="how">How would you like to do it?</h3>
+        <p class="aside first">Use a computer on the same Wi-Fi as your TV.<span class="phone-only"> There, open <b class="one">smithnathaniel.github.io/tv/#full</b></span></p>
+        <div class="pick ways" role="tablist" aria-label="Ways to install the full version">
+          <button class="ver way" role="tab" id="t-i-ai" aria-controls="i-ai" aria-selected="false">
+            <span class="top"><span class="name">Ask an AI assistant</span><span class="dot"></span></span><span class="sum">Claude Code, Codex or another</span>
+          </button>
+          <button class="ver way" role="tab" id="t-i-hand" aria-controls="i-hand" aria-selected="false" tabindex="-1">
+            <span class="top"><span class="name">Do it yourself</span><span class="dot"></span></span><span class="sum">Copy and paste two commands</span>
+          </button>
+        </div>
+        <div role="tabpanel" id="i-ai" aria-labelledby="t-i-ai" hidden><ol class="flow">
+          <li><h4>Turn on Network debugging</h4><p>On the TV: <b>Settings → Device Preferences → About</b>, and press <b>Build</b> seven times. Then turn on <b>Network debugging</b> in Developer options.</p></li>
+          <li><h4>Give your assistant this message</h4><p>Paste it into Claude Code, Codex or any assistant that can run commands on your computer. It downloads the app, checks it and installs it with you.</p><div class="do"><button class="cta copy-btn" type="button" data-copy="ask-text" aria-live="polite">Copy the message</button></div><details class="peek"><summary>Read the message first</summary><pre id="ask-text">Please install Personal TV Home (full version) on my Android TV, over network debugging.
 
 1. Check that adb is on this computer. If it isn't, help me get Google's Platform Tools from developer.android.com.
 2. Ask me for my TV's IP address, then run adb connect. I'll choose Allow on the TV myself.
@@ -628,18 +717,32 @@ footer a { color: var(--secondary); }
 5. Install it with adb install -r, so any settings I have are kept.
 6. Tell me how to open it and set it up in Settings → Home screen.
 
-Show me each command before you run it, and don't change or remove anything else on the TV. When we're done, disconnect and remind me to turn Network debugging off.</pre>
-      <button class="copy-ask" type="button" aria-live="polite">Copy this message</button>
-      <p class="small">Only choose Allow on the TV while you're the one connecting. An assistant can make mistakes, so read each step before you agree to it.</p>
-    </div></article></div>
+Show me each command before you run it, and don't change or remove anything else on the TV. When we're done, disconnect and remind me to turn Network debugging off.</pre></details></li>
+          <li><h4>Choose Allow on the TV</h4><p>Only while you're the one connecting. An assistant can make mistakes, so read each step before you agree to it.</p></li>
+          <li><h4>Make it your home screen</h4><p>Open Personal TV Home, then <b>Settings → Home screen</b>. For your music, choose <b>Allow</b> on the Now Playing card.</p></li>
+          <li><h4>Turn Network debugging off</h4><p>In Developer options on the TV. You only need it to install.</p></li>
+        </ol></div>
+        <div role="tabpanel" id="i-hand" aria-labelledby="t-i-hand" hidden><ol class="flow">
+          <li><h4>Download two things to your computer</h4><div class="do"><a class="cta" href="https://github.com/SmithNathaniel/smithnathaniel.github.io/releases/latest/download/personal-tv-home-full.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Full version</a><a class="more" href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Google's Platform Tools</a></div><p>Unzip Platform Tools and put the app file in its folder. Then open a terminal in that folder.</p></li>
+          <li><h4>Turn on Network debugging</h4><p>On the TV: <b>Settings → Device Preferences → About</b>, and press <b>Build</b> seven times. Then turn on <b>Network debugging</b> in Developer options.</p></li>
+          <li><h4>Connect to the TV</h4><label class="addr"><span>Your TV's IP address, from its network settings</span><input id="tv-addr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="21" placeholder="192.168.1.20"></label><div class="cmd"><code id="cmd-connect">./adb connect <i>your-tv-address</i></code><button class="copy-btn" type="button" data-copy="cmd-connect" aria-live="polite">Copy</button></div><p>Choose <b>Allow</b> on the TV when it asks.</p></li>
+          <li><h4>Install it</h4><div class="cmd"><code id="cmd-install">./adb install -r personal-tv-home-full.apk</code><button class="copy-btn" type="button" data-copy="cmd-install" aria-live="polite">Copy</button></div><p class="win">On Windows, start both commands with <code>.\adb</code> instead.</p></li>
+          <li><h4>Make it your home screen</h4><p>Open Personal TV Home, then <b>Settings → Home screen</b>. For your music, choose <b>Allow</b> on the Now Playing card.</p></li>
+          <li><h4>Turn Network debugging off</h4><p>In Developer options on the TV. You only need it to install.</p></li>
+        </ol></div>
+        <details class="peek why"><summary>Why does this one need a computer?</summary><p>Its music, volume bar and Home button backup need two Android permissions. In some countries Google Play Protect blocks web downloads that ask for them, so it's installed from a computer instead.</p></details>
+      </div>
+      <p class="aside stuck">Stuck? <a href="#blocked">The TV says "App blocked"</a><a href="#no-home">Home doesn't let me choose it</a></p>
+    </div>
+    <noscript><style>#install [hidden] { display: block; }</style></noscript>
   </section>
 
   <section id="questions">
     <div class="head wrap rise"><span class="label">Help</span><h2>Questions.</h2></div>
     <div class="faq wrap">
       <details><summary>Will it work on my TV?</summary><div class="answer"><p>Yes, if it runs Android TV or Google TV 8.0 or later. That covers Android smart TVs and the streaming sticks and TV boxes that plug into any TV's HDMI port, such as a Google TV streamer, a Chromecast with Google TV or an Android TV box. Not on Samsung, LG, Roku or Apple TV, which run their own systems.</p></div></details>
-      <details><summary>The TV says "App blocked to protect your device"</summary><div class="answer"><p>That's Google Play Protect. In some countries it blocks web downloads that ask to see notifications or use accessibility, which the full version does. Install the website version instead: use the Download button here, or type <b>smithnathaniel.github.io/tv/tv.apk</b> into Downloader. Please leave Play Protect on.</p></div></details>
-      <details><summary>Home doesn't let me choose it</summary><div class="answer"><p>Many Android TVs, and Google TV, have no setting for the home screen. Open Personal TV Home and go to Settings → Home screen: it tries the TV's own choice first, and on TVs that won't change it can set itself up over network debugging, with no computer needed. You can give the TV its old home screen back from the same page.</p></div></details>
+      <details id="blocked"><summary>The TV says "App blocked to protect your device"</summary><div class="answer"><p>That's Google Play Protect. In some countries it blocks web downloads that ask to see notifications or use accessibility, which the full version does. Install the website version instead: use the Download button here, or type <b>smithnathaniel.github.io/tv/tv.apk</b> into Downloader. Please leave Play Protect on.</p></div></details>
+      <details id="no-home"><summary>Home doesn't let me choose it</summary><div class="answer"><p>Many Android TVs, and Google TV, have no setting for the home screen. Open Personal TV Home and go to Settings → Home screen: it tries the TV's own choice first, and on TVs that won't change it can set itself up over network debugging, with no computer needed. You can give the TV its old home screen back from the same page.</p></div></details>
       <details><summary>How do phones join Charades, or send photos and videos?</summary><div class="answer"><p>The TV shows a QR code. A phone on the same Wi-Fi scans it and opens a page served by the TV itself: no app to install and nothing sent over the internet. Each code is new and stops working when you close the screen.</p></div></details>
       <details><summary>Music doesn't show on Home</summary><div class="answer"><p>It needs the <a href="#full">full version</a>. There, choose Allow on the Now Playing card. The app shows what works on your TV: its own setting, or network debugging where the TV has no setting for it, which is common on Android 8 to 11. Android 8.1 to 10 block it on TVs with little memory.</p></div></details>
       <details><summary>A video from my phone stops or won't play</summary><div class="answer"><p>Keep the page open and your phone's screen on while it plays: a locked phone stops sending. Big videos need good Wi-Fi, and the TV says so when yours is too slow for one. On iPhone, the page shows how to send a video without converting it first.</p></div></details>
@@ -714,15 +817,34 @@ Show me each command before you run it, and don't change or remove anything else
 </footer>
 
 <script>
-// Copies the message for an AI assistant; where copying isn't allowed, it selects the words instead.
-(function () {
-  var b = document.querySelector('.copy-ask'), text = document.getElementById('ask-text');
-  function done(words) { b.textContent = words; setTimeout(function () { b.textContent = 'Copy this message'; }, 2500); }
-  function select() { getSelection().selectAllChildren(text); done('Selected: now copy it'); }
+// Copy buttons; where copying isn't allowed, they select the words instead.
+[].forEach.call(document.querySelectorAll('.copy-btn'), function (b) {
+  var words = b.textContent, text = document.getElementById(b.getAttribute('data-copy')), timer;
+  function done(now) { b.textContent = now; clearTimeout(timer); timer = setTimeout(function () { b.textContent = words; }, 2500); }
+  function select() {
+    var box = text.closest('details'); if (box) box.open = true;
+    getSelection().selectAllChildren(text); done('Selected');
+  }
   b.addEventListener('click', function () {
     if (!navigator.clipboard) return select();
     navigator.clipboard.writeText(text.textContent).then(function () { done('Copied'); }, select);
   });
+});
+// The commands take the TV's address as you type it (it never leaves this page), and the computer's own way to run adb.
+(function () {
+  var field = document.getElementById('tv-addr'), connect = document.getElementById('cmd-connect'), adb = './adb';
+  if (/Windows/.test(navigator.userAgent)) {
+    adb = '.\\adb';
+    document.getElementById('cmd-install').textContent = adb + ' install -r personal-tv-home-full.apk';
+    document.querySelector('.win').hidden = true;
+  }
+  function show() {
+    var i = document.createElement('i');
+    i.textContent = field.value.replace(/[^0-9.:]/g, '') || 'your-tv-address';
+    connect.textContent = adb + ' connect ';
+    connect.appendChild(i);
+  }
+  field.addEventListener('input', show); show();
 })();
 document.getElementById('free').addEventListener('click', function () { location.href = 'downloads/'; });
 
@@ -759,9 +881,9 @@ document.getElementById('free').addEventListener('click', function () { location
   });
 })();
 
-// Tabs (layouts, music, photos): ◀ ▶ on the remote (or arrow keys) move between them, and the picture follows.
-[].forEach.call(document.querySelectorAll('.tabs'), function (group) {
-  var tabs = [].slice.call(group.querySelectorAll('.tab'));
+// Tabs (layouts, music, photos, install): ◀ ▶ on the remote (or arrow keys) move between them, and the picture follows.
+[].forEach.call(document.querySelectorAll('[role="tablist"]'), function (group) {
+  var tabs = [].slice.call(group.querySelectorAll('[role="tab"]'));
   function pick(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -781,6 +903,28 @@ document.getElementById('free').addEventListener('click', function () { location
     });
   });
 });
+
+// On a phone the next part is below the screen, so a tap on a version or a way moves down to it.
+// Only real taps: arrow keys and links to #full stay where they are.
+[].forEach.call(document.querySelectorAll('.ver'), function (b) {
+  b.addEventListener('click', function (e) {
+    if (e.isTrusted && matchMedia('(max-width: 640px)').matches) document.getElementById(b.getAttribute('aria-controls')).scrollIntoView();
+  });
+});
+
+// Links to #full (the app's update screen uses one) choose the full version; links to a question open it.
+(function () {
+  function go(hash) {
+    if (hash === '#full') document.getElementById('t-v-full').click();
+    var el = /^#[\w-]+$/.test(hash) && document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (a) go(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () { go(location.hash); });
+  go(location.hash);
+})();
 
 // Sections rise gently into view; with no IntersectionObserver (some TV browsers) everything just shows.
 (function () {
