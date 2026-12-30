@@ -27,8 +27,7 @@
 
 :root {
   --ground: #08080a;
-  --surface: #111114;
-  --surface-2: #18181c;
+  --surface: #131316;
   --hairline: rgba(255, 255, 255, 0.09);
   --hairline-strong: rgba(255, 255, 255, 0.16);
   --text: #f4f2ee;
@@ -40,15 +39,9 @@
   --gold-ink: #1c1609;
   --text-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
   --display-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Display", "Inter", system-ui, sans-serif;
-  --nav: rgba(8, 8, 10, 0.72);
   --wash: rgba(255, 255, 255, 0.05);
   --accent-soft: rgba(230, 201, 143, 0.1);
   --accent-line: rgba(230, 201, 143, 0.45);
-  --warm: #f0a27a;
-  --warm-from: #ffd88a; --warm-to: #ff9f6b;
-  --tv-shadow: 0 50px 120px -40px rgba(0, 0, 0, 0.95);
-  --hero-glow: 0.45;
-  --stand: linear-gradient(180deg, #2a2a2e, #141416);
   /* Buttons: a solid gold, and on hover or focus they turn to the page's own ink, so the change reads
      from across a room without any glow. */
   --btn: var(--gold);
@@ -63,7 +56,6 @@
 [data-theme="light"] {
   --ground: #f5f2ec;
   --surface: #ffffff;
-  --surface-2: #fbf9f5;
   --hairline: rgba(28, 22, 9, 0.09);
   --hairline-strong: rgba(28, 22, 9, 0.16);
   --text: #17150f;
@@ -71,15 +63,9 @@
   --tertiary: #7b776d;
   --gold: #8a6421;
   --gold-deep: #6f4f16;
-  --nav: rgba(245, 242, 236, 0.8);
   --wash: rgba(28, 22, 9, 0.04);
   --accent-soft: rgba(138, 100, 33, 0.1);
   --accent-line: rgba(138, 100, 33, 0.4);
-  --warm: #b4541f;
-  --warm-from: #c2410c; --warm-to: #d97706;
-  --tv-shadow: 0 40px 90px -45px rgba(40, 30, 10, 0.45);
-  --hero-glow: 0.28;
-  --stand: linear-gradient(180deg, #d6d2c9, #bdb8ad);
   --btn: #e6c98f;
   --btn-ink: #1c1609;
   --btn-on: #17150f;
@@ -102,11 +88,11 @@ p { margin: 0; }
 .wrap { width: min(1180px, 100% - 2 * clamp(22px, 5vw, 64px)); margin-inline: auto; }
 .wide { width: min(1440px, 100% - 2 * clamp(16px, 3vw, 48px)); margin-inline: auto; }
 
-/* The app's greeting style: small, spaced capitals. */
-.label { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+/* A small, quiet name above a heading, only where it adds something. */
+.label { display: inline-block; font-size: 0.95rem; font-weight: 600; color: var(--secondary); }
 
 /* Navigation. */
-.nav { position: sticky; top: 0; z-index: 10; background: var(--nav); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--hairline); }
+.nav { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--hairline); }
 .nav .wrap { display: flex; align-items: center; gap: 2rem; height: 3.1rem; font-size: 0.78rem; }
 .nav .mark { display: flex; align-items: center; gap: 0.55rem; color: var(--text); font-weight: 600; font-size: 0.86rem; margin-right: auto; }
 .nav .mark img { width: 1.35rem; height: 1.35rem; border-radius: 0.34rem; }
@@ -144,7 +130,7 @@ p { margin: 0; }
   .menu[aria-expanded="true"] .m { opacity: 0; transform: scaleX(0.4); }
   .menu[aria-expanded="true"] .a path { transform: rotate(45deg); }
   .menu[aria-expanded="true"] .b path { transform: rotate(-45deg); }
-  .links { visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.32s var(--ease), visibility 0s 0.32s; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0.4rem clamp(22px, 5vw, 48px) 1rem; background: var(--ground); border-bottom: 1px solid var(--hairline); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25); }
+  .links { visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.32s var(--ease), visibility 0s 0.32s; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0.4rem clamp(22px, 5vw, 48px) 1rem; background: var(--ground); border-bottom: 1px solid var(--hairline); }
   .links.open { visibility: visible; clip-path: inset(0 0 -70px 0); transition: clip-path 0.42s var(--ease), visibility 0s; }
   .nav a.link { display: flex; align-items: center; min-height: 3.25rem; font-size: 1.1rem; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--hairline); opacity: 0; transform: translateY(-14px); transition: opacity 0.16s linear, transform 0.2s var(--ease); }
   .nav a.link:last-child { border-bottom: 0; }
@@ -162,7 +148,7 @@ p { margin: 0; }
 
 /* Release notes: the version and date on the left, what changed on the right, newest first. */
 .page-head { text-align: center; padding-block: clamp(56px, 10vh, 120px) clamp(28px, 5vh, 56px); }
-.page-head h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -0.04em; margin-top: 0.9rem; }
+.page-head h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -0.04em; }
 .page-head p { color: var(--secondary); font-size: clamp(1.08rem, 1.35vw, 1.3rem); margin-top: 1rem; }
 .releases { max-width: 60rem; margin-inline: auto; padding-bottom: clamp(60px, 10vh, 120px); }
 .release { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.4rem; padding-block: 2.6rem; border-top: 1px solid var(--hairline); }
@@ -171,14 +157,13 @@ p { margin: 0; }
 @media (max-width: 720px) { .when { position: static; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.9rem; } }
 .version { font-family: var(--display-font); font-weight: 600; font-size: 2.4rem; letter-spacing: -0.03em; line-height: 1; color: var(--text); }
 .when time { color: var(--tertiary); font-size: 0.9rem; }
-.latest { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--accent-line); border-radius: 980px; padding: 0.2rem 0.65rem; margin-top: 0.3rem; }
-@media (max-width: 720px) { .latest { margin-top: 0; } }
+.latest { font-size: 0.9rem; font-weight: 600; color: var(--gold); }
 .notes h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.12; letter-spacing: -0.03em; }
 .notes .intro { color: var(--secondary); font-size: 1.08rem; margin-top: 0.6rem; }
-.notes h3 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 1.9rem; font-family: var(--text-font); }
+.notes h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin-top: 1.9rem; font-family: var(--text-font); }
 .notes ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.9rem; }
 .notes li { position: relative; padding-left: 1.3rem; color: var(--secondary); line-height: 1.5; }
-.notes li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.notes li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--tertiary); }
 .notes li strong { color: var(--text); font-weight: 600; }
 .cta { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem; background: var(--btn); color: var(--btn-ink); font-weight: 600; padding: 0.8rem 1.5rem; border-radius: 980px; transition: background-color 0.22s var(--ease), color 0.22s var(--ease); }
 .cta:hover, .cta:focus { text-decoration: none; background: var(--btn-on); color: var(--btn-on-ink); }
@@ -212,7 +197,6 @@ footer a { color: var(--secondary); }
 
 <main>
   <header class="page-head wrap">
-    <span class="label">Release notes</span>
     <h1>What's new.</h1>
     <p>Every update to Personal TV Home, newest first.</p>
   </header>

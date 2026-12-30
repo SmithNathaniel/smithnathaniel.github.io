@@ -1,7 +1,7 @@
 /* Personal TV Home: the feedback form's look. Pasted into Jotform under Design, CSS. Colours come from site/tv/index.html. */
 html, body, .supernova { background: #08080a !important; color: #f4f2ee !important; }
 .supernova, .jotform-form, .form-all, .form-all input, .form-all textarea, .form-all button { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif !important; }
-.form-all { background: linear-gradient(180deg, #18181c, #111114) !important; color: #f4f2ee !important; border: 1px solid rgba(255, 255, 255, 0.09) !important; border-radius: 24px !important; box-shadow: none !important; }
+.form-all { background: #131316 !important; color: #f4f2ee !important; border: 0 !important; border-radius: 24px !important; box-shadow: none !important; }
 .form-header-group { border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important; }
 .header-logo img { content: url("https://smithnathaniel.github.io/tv/icon.svg"); width: 72px !important; height: 72px !important; }
 .form-header { color: #f4f2ee !important; font-weight: 600 !important; letter-spacing: -0.03em !important; }
