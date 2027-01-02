@@ -170,6 +170,22 @@ section { padding-block: clamp(80px, 14vh, 160px) 0; }
 .label + h2 { margin-top: 0.6rem; }
 .head p { color: var(--secondary); font-size: clamp(1.08rem, 1.35vw, 1.3rem); line-height: 1.45; margin-top: 1rem; }
 
+/* Highlights: the four big reasons, each a link to its own section. Four across, then two, then one. */
+#highlights { padding-top: clamp(56px, 9vh, 110px); }
+.highlights { display: grid; gap: 1.2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .highlights { grid-template-columns: 1fr; } }
+.highlights .tile { color: var(--text); }
+.highlights .tile:hover { text-decoration: none; }
+.highlights .copy { padding: 1.5rem 1.5rem 1.4rem; }
+.highlights h3 { font-size: 1.3rem; }
+.highlights h3::after { content: "→"; display: inline-block; margin-left: 0.35em; color: var(--gold); transition: transform 0.25s var(--ease); }
+.highlights .tile:hover h3::after, .highlights .tile:focus h3::after { transform: translateX(4px); }
+.highlights .film { position: relative; margin-top: auto; }
+/* The lamp goes down for the film, then comes back up. */
+.highlights .film .lamp { position: absolute; inset: 0; height: 100%; opacity: 0; animation: dim 9s var(--ease) infinite; }
+@keyframes dim { 0%, 22% { opacity: 1; } 42%, 82% { opacity: 0; } 100% { opacity: 1; } }
+
 /* Layouts: one picture at a time, picked with tabs the remote can reach. */
 .tabs { display: flex; justify-content: safe center; gap: 0.3rem; padding: 0.3rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: 980px; width: max-content; max-width: 100%; margin: 0 auto 2rem; overflow-x: auto; }
 .tab { appearance: none; border: 0; background: transparent; color: var(--secondary); font: inherit; font-size: 0.95rem; font-weight: 600; padding: 0.55rem 1.25rem; border-radius: 980px; cursor: pointer; transition: background 0.25s var(--ease), color 0.25s var(--ease); white-space: nowrap; }
@@ -416,6 +432,19 @@ footer a { color: var(--secondary); }
     </div>
   </header>
 
+  <section id="highlights">
+    <div class="head wrap">
+      <h2>More than a home screen.</h2>
+      <p>Music, lights and game night, on the TV you already have.</p>
+    </div>
+    <div class="highlights wide">
+      <a class="tile" href="#music"><div class="copy"><h3>Music player</h3><p>Your song full screen, with lyrics and seven looks. Part of the full version.</p></div><img src="shots/room_music.jpg" alt="The music player on a TV in a lounge, showing a song as a spinning record" width="1120" height="630" loading="lazy"></a>
+      <a class="tile" href="#smart-home"><div class="copy"><h3>Smart home</h3><p>Home Assistant and Smart Life lights and plugs, side by side on the TV.</p></div><img src="shots/room_home.jpg" alt="The smart home screen on a TV in a lounge, with three lights and their brightness" width="1120" height="630" loading="lazy"></a>
+      <a class="tile" href="#movie-lights"><div class="copy"><h3>Movie lights</h3><p>Start a film and the room dims itself. When it ends, the lights come back.</p></div><div class="film"><img src="shots/room_movie_dim.jpg" alt="A lounge with the lamp dimmed while a film plays on the TV" width="1120" height="630" loading="lazy"><img class="lamp" src="shots/room_movie_on.jpg" alt="" width="1120" height="630" loading="lazy"></div></a>
+      <a class="tile" href="#charades"><div class="copy"><h3>Party games</h3><p>Charades Showdown for two to four teams, with your phones as the controllers.</p></div><img src="shots/room_games.jpg" alt="Charades on a TV in a lounge: a big countdown ring and the team scores" width="1120" height="630" loading="lazy"></a>
+    </div>
+  </section>
+
   <section id="layouts">
     <div class="head wrap">
       <h2>Five ways to arrive home.</h2>
@@ -536,7 +565,7 @@ footer a { color: var(--secondary); }
     </div>
     <div class="bento wide">
       <article class="tile full"><div class="copy"><h3>Every light, from the sofa.</h3><p>Smart Life and Home Assistant devices side by side. Switch them on and off, set the brightness and see how much power the room is using today.</p></div><img src="shots/smart_home.jpg" alt="The smart home screen: three lights with brightness and use today, and a Movie mode switch along the bottom" width="1600" height="900" loading="lazy"></article>
-      <article class="tile full" style="flex-direction: column; align-items: stretch"><div class="copy"><h3>The room dims itself for Netflix.</h3><p>One of the best reasons to connect your lights. Start a film and the room settles into the mood you choose; pause for snacks and they come up a little; when the credits roll, everything goes back exactly as it was. Pick which lights join in, and switch it on for other film apps too, like Prime Video, Disney+, Showmax and Apple TV.</p></div>
+      <article class="tile full" id="movie-lights" style="flex-direction: column; align-items: stretch"><div class="copy"><h3>The room dims itself for Netflix.</h3><p>One of the best reasons to connect your lights. Start a film and the room settles into the mood you choose; pause for snacks and they come up a little; when the credits roll, everything goes back exactly as it was. Pick which lights join in, and switch it on for other film apps too, like Prime Video, Disney+, Showmax and Apple TV.</p></div>
         <div class="modes">
           <div class="mode"><span class="level">5%</span><h4>Cinema</h4><p>Lights down to a glow, plain switches off. As close to a theatre as your lounge gets.</p><div class="bar"><i style="width: 5%"></i></div></div>
           <div class="mode"><span class="level">15%</span><h4>Dim</h4><p>Soft enough for the screen to shine, bright enough to find your drink. Switches stay on.</p><div class="bar"><i style="width: 15%"></i></div></div>
@@ -760,7 +789,7 @@ Show me each command before you run it, and don't change or remove anything else
 
 <footer>
   <div class="wrap">
-    <span>Personal TV Home · Updated 30 December 2026 · <a href="releases/">Release notes</a> · <a href="#feedback">Report a bug</a></span>
+    <span>Personal TV Home · Updated 2 January 2027 · <a href="releases/">Release notes</a> · <a href="#feedback">Report a bug</a></span>
     <span>Wallpaper photographs from Unsplash, credited in the app. App names and logos belong to their owners · <a href="https://github.com/SmithNathaniel/PersonalTVHome">Source</a></span>
   </div>
 </footer>
